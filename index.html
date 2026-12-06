@@ -1,0 +1,3676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERIDIAN — Academic Intelligence</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border-subtle: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    body.dark {
+      --bg-page: #070b14;
+      --surface: #0f172a;
+      --surface-soft: #162036;
+      --border-subtle: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    .meridian-hero {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.16), transparent 38%),
+        linear-gradient(135deg, #090e1d 0%, #11182f 55%, #161d3a 100%);
+    }
+
+    .m-card {
+      background-color: var(--surface);
+      border-color: var(--border-subtle);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    body.dark .m-card {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -14px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Dark Mode Overrides */
+    body.dark .bg-white { background-color: #0f172a !important; }
+    body.dark .bg-slate-50,
+    body.dark .bg-slate-50\/70,
+    body.dark .bg-slate-50\/40 { background-color: #131d33 !important; }
+    body.dark .bg-slate-100 { background-color: #1e293b !important; }
+    body.dark .bg-slate-200\/80 { background-color: #1e293b !important; }
+    body.dark .border-slate-200,
+    body.dark .border-slate-100,
+    body.dark .border-slate-300 { border-color: #24324a !important; }
+    body.dark .text-slate-900 { color: #f1f5f9 !important; }
+    body.dark .text-slate-800 { color: #e2e8f0 !important; }
+    body.dark .text-slate-700 { color: #cbd5e1 !important; }
+    body.dark .text-slate-600 { color: #94a3b8 !important; }
+    body.dark .text-slate-500 { color: #94a3b8 !important; }
+    body.dark input[type="text"],
+    body.dark input[type="number"],
+    body.dark input[type="date"],
+    body.dark input[type="password"],
+    body.dark select,
+    body.dark textarea {
+      background-color: #0b1222 !important;
+      color: #f1f5f9 !important;
+      border-color: #2c3c58 !important;
+    }
+    body.dark .bg-rose-50 { background-color: rgba(244, 63, 94, 0.12) !important; border-color: rgba(244, 63, 94, 0.3) !important; }
+    body.dark .text-rose-900, body.dark .text-rose-800 { color: #fecdd3 !important; }
+    body.dark .bg-emerald-50, body.dark .bg-emerald-50\/70 { background-color: rgba(16, 185, 129, 0.12) !important; border-color: rgba(16, 185, 129, 0.3) !important; }
+    body.dark .text-emerald-900, body.dark .text-emerald-800 { color: #a7f3d0 !important; }
+    body.dark .bg-amber-50, body.dark .bg-amber-50\/70 { background-color: rgba(245, 158, 11, 0.12) !important; border-color: rgba(245, 158, 11, 0.3) !important; }
+    body.dark .text-amber-800 { color: #fde68a !important; }
+    body.dark .bg-indigo-50 { background-color: rgba(99, 102, 241, 0.16) !important; border-color: rgba(99, 102, 241, 0.3) !important; }
+    body.dark .text-indigo-700 { color: #c7d2fe !important; }
+    body.dark .flashcard-box {
+      background: linear-gradient(135deg, #131e36 0%, #0f172a 100%) !important;
+      border-color: rgba(99, 102, 241, 0.35) !important;
+    }
+
+    .progress-fill {
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .flashcard-box {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .flashcard-box:hover {
+      transform: translateY(-2px);
+    }
+    .timer-ring {
+      transition: stroke-dashoffset 0.5s linear;
+    }
+
+    @media print {
+      header, #pomodoroDrawer, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .m-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- =========================================================
+       1. HEADER & BRAND IDENTITY
+       ========================================================= -->
+  <header class="meridian-hero text-white border-b border-white/10 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/30 via-violet-500/20 to-emerald-400/20 border border-indigo-300/30 flex items-center justify-center shrink-0 shadow-inner">
+          <svg class="w-6 h-6 text-indigo-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"></path>
+            <path d="M3 12h18"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-wider bg-gradient-to-r from-white via-indigo-100 to-indigo-300 bg-clip-text text-transparent">
+              MERIDIAN
+            </h1>
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">
+              Academic Intelligence
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            Learn. Understand. Achieve. <span class="text-slate-500 mx-1">·</span> AI-powered academic companion
+          </p>
+        </div>
+      </div>
+
+      <!-- Header Utility Controls -->
+      <div class="flex items-center gap-2 self-start sm:self-center flex-wrap">
+        <button
+          id="togglePomodoroBtn"
+          type="button"
+          class="inline-flex items-center gap-2 text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-indigo-100 border border-white/15 transition-colors cursor-pointer"
+        >
+          <span id="headerTimerDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="headerTimerLabel">Focus Timer · 25:00</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          title="Switch light/dark theme"
+          class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 border border-white/15 transition-colors cursor-pointer"
+        >
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center gap-0.5 sm:gap-1 overflow-x-auto" aria-label="MERIDIAN Modules">
+      <button
+        id="tabHub"
+        type="button"
+        data-tab="hub"
+        class="tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20V10"></path>
+          <path d="M18 20V4"></path>
+          <path d="M6 20v-4"></path>
+        </svg>
+        Readiness Hub
+      </button>
+
+      <button
+        id="tabCompanion"
+        type="button"
+        data-tab="companion"
+        class="tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        AI Academic Companion
+      </button>
+
+      <button
+        id="tabPdf"
+        type="button"
+        data-tab="pdf"
+        class="tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+        </svg>
+        Smart PDF Reader
+      </button>
+
+      <button
+        id="tabAttendance"
+        type="button"
+        data-tab="attendance"
+        class="tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        Attendance Intelligence
+        <span id="navRiskBadge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-500 text-white">0</span>
+      </button>
+
+      <button
+        id="tabQuiz"
+        type="button"
+        data-tab="quiz"
+        class="tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+        AI Quiz Generator
+        <span id="navQuizBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200">0</span>
+      </button>
+
+      <button
+        id="tabPlanner"
+        type="button"
+        data-tab="planner"
+        class="tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        Intelligent Study Planner
+        <span id="navPendingBadge" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-indigo-500/30 text-indigo-100">0</span>
+      </button>
+
+      <button
+        id="tabToolkit"
+        type="button"
+        data-tab="toolkit"
+        class="tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer"
+      >
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        CGPA & Vault
+      </button>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       POMODORO FOCUS STUDIO DRAWER
+       ========================================================= -->
+  <section id="pomodoroDrawer" class="hidden max-w-6xl mx-auto px-4 sm:px-6 pt-5">
+    <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white border border-indigo-400/25 p-4 sm:p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-5">
+      <div class="flex items-center gap-4">
+        <div class="relative w-16 h-16 shrink-0">
+          <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="27" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="5"></circle>
+            <circle
+              id="timerProgressRing"
+              cx="32" cy="32" r="27"
+              fill="none"
+              stroke="#818cf8"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-dasharray="169.65"
+              stroke-dashoffset="0"
+              class="timer-ring"
+            ></circle>
+          </svg>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span id="timerDisplay" class="text-sm font-extrabold tabular-nums tracking-tight">25:00</span>
+          </div>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">
+              Pomodoro Focus Studio
+            </span>
+            <span id="pomodoroSessionsBadge" class="text-[11px] font-semibold text-emerald-300">
+              0 sessions completed today
+            </span>
+          </div>
+          <div class="mt-2 flex items-center gap-2 flex-wrap">
+            <label for="focusTopicSelect" class="text-xs text-slate-300">Studying:</label>
+            <select
+              id="focusTopicSelect"
+              class="rounded-lg bg-white/10 border border-white/15 text-white text-xs font-medium px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-400 max-w-[260px]"
+            ></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-white/10 p-1 border border-white/10">
+          <button type="button" data-pomo-preset="25" class="pomo-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer">
+            25m Focus
+          </button>
+          <button type="button" data-pomo-preset="50" class="pomo-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer">
+            50m Deep
+          </button>
+          <button type="button" data-pomo-preset="5" class="pomo-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer">
+            5m Break
+          </button>
+        </div>
+
+        <button
+          id="pomoStartPauseBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer"
+        >
+          Start Focus
+        </button>
+        <button
+          id="pomoResetBtn"
+          type="button"
+          class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold border border-white/10 transition-colors cursor-pointer"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. MAIN WORKSPACE
+       ========================================================= -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-7">
+
+    <!-- =======================================================
+         MODULE 0: EXAM READINESS HUB + BACKUP / RESTORE
+         ======================================================= -->
+    <div id="hubView" class="space-y-6">
+      <!-- Readiness Hero Banner -->
+      <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-5 sm:p-6 shadow-xl border border-indigo-400/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <div class="relative w-24 h-24 shrink-0">
+            <svg class="w-24 h-24 -rotate-90" viewBox="0 0 96 96" aria-hidden="true">
+              <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8"></circle>
+              <circle
+                id="readinessRing"
+                cx="48" cy="48" r="40"
+                fill="none"
+                stroke="#34d399"
+                stroke-width="8"
+                stroke-linecap="round"
+                stroke-dasharray="251.33"
+                stroke-dashoffset="60"
+                class="timer-ring"
+              ></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="overallReadinessScore" class="text-2xl font-extrabold tabular-nums">0</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-300">/ 100</span>
+            </div>
+          </div>
+
+          <div>
+            <span id="readinessStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+              Calculating...
+            </span>
+            <h2 class="text-xl font-extrabold text-white mt-1.5">Exam Readiness Score</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-lg">
+              Live composite of your <strong>Attendance (35%)</strong>, <strong>Syllabus Progress (45%)</strong>, and <strong>Quiz & Flashcard Mastery (20%)</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Feature Launchers -->
+        <div class="grid grid-cols-2 gap-2 shrink-0">
+          <button type="button" data-jump-tab="quiz" data-jump-sub="weak" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-left transition-colors cursor-pointer">
+            <p class="text-[11px] font-bold text-rose-200">Weak-Topic Radar</p>
+            <p id="hubWeakCount" class="text-xs text-slate-300 mt-0.5">0 weak spots</p>
+          </button>
+          <button type="button" data-jump-tab="quiz" data-jump-sub="viva" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-left transition-colors cursor-pointer">
+            <p class="text-[11px] font-bold text-indigo-200">Viva Simulator</p>
+            <p class="text-xs text-slate-300 mt-0.5">30s oral drills</p>
+          </button>
+          <button type="button" data-jump-tab="toolkit" data-jump-sub="cgpa" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-left transition-colors cursor-pointer">
+            <p class="text-[11px] font-bold text-emerald-200">CGPA Predictor</p>
+            <p id="hubGpaLabel" class="text-xs text-slate-300 mt-0.5">GPA: —</p>
+          </button>
+          <button type="button" data-jump-tab="toolkit" data-jump-sub="vault" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-left transition-colors cursor-pointer">
+            <p class="text-[11px] font-bold text-amber-200">Formula Vault</p>
+            <p id="hubVaultCount" class="text-xs text-slate-300 mt-0.5">0 pinned cards</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Per-Subject Readiness Breakdown -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-base font-bold text-slate-900">Subject-by-Subject Readiness</h3>
+          <span class="text-xs text-slate-500">Updates automatically as you log classes, finish topics, or take quizzes</span>
+        </div>
+        <div id="hubSubjectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- Export & Restore Study Profile -->
+      <section class="m-card rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">Backup & Restore Your Study Profile</h3>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Download all your subjects, exams, quizzes, weak spots, CGPA data, and formula vault as one JSON file—or restore it on another device.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 flex-wrap">
+          <button
+            id="exportDataBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+          >
+            Export Backup (.json)
+          </button>
+          <label
+            for="importDataInput"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors cursor-pointer"
+          >
+            Restore Backup
+            <input id="importDataInput" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================
+         MODULE 5: AI ACADEMIC COMPANION
+         ======================================================= -->
+    <div id="companionView" class="hidden space-y-5">
+      <section class="m-card rounded-2xl border p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">AI Academic Companion</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Ask any question, simplify tough topics, or generate structured exam-ready answers.
+            </p>
+          </div>
+          <button
+            id="toggleApiSettingsBtn"
+            type="button"
+            class="self-start sm:self-center inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition-colors cursor-pointer"
+          >
+            <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-indigo-500"></span>
+            <span id="apiStatusLabel">Built-in Tutor (Add Live AI Key)</span>
+          </button>
+        </div>
+
+        <div id="apiSettingsPanel" class="hidden mt-4 pt-4 border-t border-slate-100">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="geminiApiKeyInput"
+              type="password"
+              placeholder="Optional: Paste your Gemini API key for live AI responses"
+              class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <button
+              id="saveApiKeyBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Save Key
+            </button>
+            <button
+              id="clearApiKeyBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Use Built-in
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1.5">
+            Your key stays only in your browser session. Leave blank to use MERIDIAN's built-in academic tutor + your uploaded PDF/notes.
+          </p>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Answer Style:</span>
+          <button type="button" data-ai-mode="simplify" class="ai-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer">
+            Simplify Concept
+          </button>
+          <button type="button" data-ai-mode="step" class="ai-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer">
+            Step-by-Step
+          </button>
+          <button type="button" data-ai-mode="exam" class="ai-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer">
+            Exam-Oriented Answer
+          </button>
+        </div>
+      </section>
+
+      <section class="m-card rounded-2xl border overflow-hidden flex flex-col">
+        <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-xs font-semibold text-slate-600">Study Conversation</span>
+          <button
+            id="clearChatBtn"
+            type="button"
+            class="text-xs font-medium text-slate-500 hover:text-rose-600 cursor-pointer"
+          >
+            Clear chat
+          </button>
+        </div>
+
+        <div id="chatMessages" class="p-4 sm:p-5 space-y-4 max-h-[420px] overflow-y-auto bg-slate-50/40"></div>
+
+        <div class="p-4 bg-white border-t border-slate-200 space-y-3">
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-prompt="Explain Deadlock" class="quick-prompt-btn text-[11px] font-medium px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 cursor-pointer">
+              Explain Deadlock
+            </button>
+            <button type="button" data-prompt="TCP vs UDP" class="quick-prompt-btn text-[11px] font-medium px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 cursor-pointer">
+              TCP vs UDP
+            </button>
+            <button type="button" data-prompt="How does Recursion work?" class="quick-prompt-btn text-[11px] font-medium px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 cursor-pointer">
+              How does Recursion work?
+            </button>
+            <button type="button" data-prompt="Explain Big-O Notation" class="quick-prompt-btn text-[11px] font-medium px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 cursor-pointer">
+              Big-O Notation
+            </button>
+            <button type="button" data-prompt="What is Database Normalization?" class="quick-prompt-btn text-[11px] font-medium px-3 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 cursor-pointer">
+              Database Normalization
+            </button>
+          </div>
+
+          <form id="companionChatForm" class="flex gap-2">
+            <input
+              id="companionInput"
+              type="text"
+              placeholder="Ask MERIDIAN to explain a concept, simplify a topic, or write an exam answer..."
+              class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+            <button
+              id="companionSendBtn"
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold shadow-sm transition-all cursor-pointer shrink-0"
+            >
+              Ask
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================
+         MODULE 1: ATTENDANCE INTELLIGENCE
+         ======================================================= -->
+    <div id="attendanceView" class="hidden space-y-6">
+      <section id="alertBanner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h2 class="text-sm font-bold text-rose-900">Attendance Alert</h2>
+          <p id="alertText" class="text-sm text-rose-800 mt-0.5"></p>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="m-card rounded-2xl border p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Overall Attendance</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="overallPercent" class="text-3xl font-extrabold text-slate-900">—</span>
+            <span id="overallRatio" class="text-xs font-medium text-slate-500">0 / 0 classes</span>
+          </div>
+        </div>
+
+        <div class="m-card rounded-2xl border p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Subject Standing</p>
+          <div class="mt-2 flex items-center gap-4">
+            <div>
+              <span id="safeCount" class="text-2xl font-bold text-emerald-600">0</span>
+              <span class="text-xs text-slate-500 ml-1">Safe</span>
+            </div>
+            <div class="h-6 w-px bg-slate-200"></div>
+            <div>
+              <span id="riskCount" class="text-2xl font-bold text-rose-600">0</span>
+              <span class="text-xs text-slate-500 ml-1">Low</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="m-card rounded-2xl border p-4">
+          <div class="flex items-center justify-between">
+            <label for="targetRange" class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Required Target
+            </label>
+            <span id="targetValueLabel" class="text-sm font-bold text-indigo-600">75%</span>
+          </div>
+          <input
+            id="targetRange"
+            type="range"
+            min="50"
+            max="95"
+            step="5"
+            value="75"
+            class="w-full mt-3 accent-indigo-600 cursor-pointer"
+          />
+          <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+            <span>50%</span>
+            <span>75%</span>
+            <span>95%</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="m-card rounded-2xl border p-5">
+        <h2 class="text-base font-bold text-slate-900">Add a Subject</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Enter your current classes to start tracking and predicting attendance.</p>
+
+        <form id="addSubjectForm" class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-3" novalidate>
+          <div class="sm:col-span-5">
+            <label for="subjectName" class="block text-xs font-medium text-slate-700 mb-1">Subject Name</label>
+            <input
+              id="subjectName"
+              type="text"
+              placeholder="e.g., Operating Systems"
+              maxlength="60"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="subjectAttended" class="block text-xs font-medium text-slate-700 mb-1">Attended</label>
+            <input
+              id="subjectAttended"
+              type="number"
+              min="0"
+              value="0"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="subjectTotal" class="block text-xs font-medium text-slate-700 mb-1">Total Held</label>
+            <input
+              id="subjectTotal"
+              type="number"
+              min="0"
+              value="0"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div class="sm:col-span-3 flex items-end">
+            <button
+              type="submit"
+              class="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold px-4 py-2 transition-all cursor-pointer"
+            >
+              + Add Subject
+            </button>
+          </div>
+        </form>
+        <p id="formError" class="hidden text-xs font-medium text-rose-600 mt-2.5"></p>
+      </section>
+
+      <section class="space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-base font-bold text-slate-900">Your Subjects</h2>
+          <button
+            id="resetDemoBtn"
+            type="button"
+            class="text-xs font-medium text-slate-500 hover:text-indigo-600 underline underline-offset-2 cursor-pointer"
+          >
+            Reset sample subjects
+          </button>
+        </div>
+
+        <div id="subjectsContainer" class="grid grid-cols-1 gap-4"></div>
+
+        <div id="emptyState" class="hidden m-card rounded-2xl border border-dashed p-8 text-center">
+          <p class="text-sm font-semibold text-slate-700">No subjects added yet</p>
+          <p class="text-xs text-slate-500 mt-1">Use the form above to add your first course and see live attendance predictions.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================
+         MODULE 2: INTELLIGENT STUDY PLANNER
+         ======================================================= -->
+    <div id="plannerView" class="hidden space-y-6">
+      <section class="bg-gradient-to-br from-indigo-900 via-slate-900 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-indigo-500/20">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-indigo-300">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+              Smart Study Engine
+            </span>
+            <h2 class="text-lg font-bold text-white mt-1">Today's Recommended Plan</h2>
+            <p class="text-xs text-slate-300 mt-0.5">Prioritized automatically by exam urgency, remaining topics, and your available time.</p>
+          </div>
+
+          <div class="bg-white/10 rounded-xl px-4 py-3 border border-white/10 min-w-[200px]">
+            <div class="flex items-center justify-between gap-3">
+              <label for="studyHoursRange" class="text-xs font-medium text-slate-200">Available Today</label>
+              <span id="studyHoursLabel" class="text-sm font-extrabold text-indigo-200">2.0 hrs</span>
+            </div>
+            <input
+              id="studyHoursRange"
+              type="range"
+              min="0.5"
+              max="6"
+              step="0.5"
+              value="2"
+              class="w-full mt-2 accent-indigo-400 cursor-pointer"
+            />
+            <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
+              <span>30m</span>
+              <span>3h</span>
+              <span>6h</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="recommendationsList" class="mt-4 space-y-2.5"></div>
+      </section>
+
+      <section class="m-card rounded-2xl border p-5">
+        <h2 class="text-base font-bold text-slate-900">Add an Upcoming Exam</h2>
+        <p class="text-xs text-slate-500 mt-0.5">List your exam date and key topics separated by commas — MERIDIAN will schedule them for you.</p>
+
+        <form id="addExamForm" class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-3" novalidate>
+          <div class="sm:col-span-4">
+            <label for="examName" class="block text-xs font-medium text-slate-700 mb-1">Exam / Subject</label>
+            <input
+              id="examName"
+              type="text"
+              placeholder="e.g., Computer Networks"
+              maxlength="60"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="examDate" class="block text-xs font-medium text-slate-700 mb-1">Exam Date</label>
+            <input
+              id="examDate"
+              type="date"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div class="sm:col-span-5">
+            <label for="examTopics" class="block text-xs font-medium text-slate-700 mb-1">Topics (comma-separated)</label>
+            <input
+              id="examTopics"
+              type="text"
+              placeholder="e.g., OSI Model, TCP/IP, Routing"
+              class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div class="sm:col-span-12 flex justify-end">
+            <button
+              type="submit"
+              class="rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold px-5 py-2 transition-all cursor-pointer"
+            >
+              + Add Exam to Planner
+            </button>
+          </div>
+        </form>
+        <p id="examFormError" class="hidden text-xs font-medium text-rose-600 mt-2"></p>
+      </section>
+
+      <section class="space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-base font-bold text-slate-900">Your Exams & Syllabus Progress</h2>
+          <button
+            id="resetPlannerBtn"
+            type="button"
+            class="text-xs font-medium text-slate-500 hover:text-indigo-600 underline underline-offset-2 cursor-pointer"
+          >
+            Reset sample exams
+          </button>
+        </div>
+
+        <div id="examsContainer" class="grid grid-cols-1 gap-4"></div>
+
+        <div id="plannerEmptyState" class="hidden m-card rounded-2xl border border-dashed p-8 text-center">
+          <p class="text-sm font-semibold text-slate-700">No upcoming exams yet</p>
+          <p class="text-xs text-slate-500 mt-1">Add an exam above to generate your personalized study plan.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================
+         MODULE 3: AI QUIZ GENERATOR (MCQs + Flashcards + Weak Radar + Viva)
+         ======================================================= -->
+    <div id="quizView" class="hidden space-y-6">
+      <section class="m-card rounded-2xl border p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Study Material Input</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Paste notes in <code class="px-1 py-0.5 bg-slate-100 rounded text-slate-700">Term: Explanation</code> format or paragraphs to power MCQs, Flashcards, and Viva Drills.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-medium text-slate-400">Samples:</span>
+            <button type="button" data-sample="dsa" class="sample-note-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 transition-colors cursor-pointer">
+              Data Structures
+            </button>
+            <button type="button" data-sample="os" class="sample-note-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 transition-colors cursor-pointer">
+              Operating Systems
+            </button>
+            <button type="button" data-sample="cn" class="sample-note-btn text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 transition-colors cursor-pointer">
+              Networks
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          id="studyNotesInput"
+          rows="4"
+          placeholder="Example:&#10;Stack: A linear data structure that follows Last In First Out (LIFO) order.&#10;Queue: A linear data structure that follows First In First Out (FIFO) order."
+          class="w-full mt-3 rounded-xl border border-slate-300 p-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 leading-relaxed"
+        ></textarea>
+
+        <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p id="quizInputError" class="text-xs font-medium text-rose-600 hidden"></p>
+          <div class="flex items-center gap-2 sm:ml-auto">
+            <button
+              id="clearNotesBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Clear
+            </button>
+            <button
+              id="generateQuizBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-sm font-semibold transition-all cursor-pointer"
+            >
+              Generate MCQs & Flashcards
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Way Mode Switcher -->
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="inline-flex flex-wrap rounded-xl bg-slate-200/80 p-1 gap-1 self-start">
+          <button id="modeMcqBtn" type="button" data-quiz-mode="mcq" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+            Practice Test (MCQs)
+          </button>
+          <button id="modeFlashcardBtn" type="button" data-quiz-mode="flashcards" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+            Flashcards
+          </button>
+          <button id="modeWeakBtn" type="button" data-quiz-mode="weak" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+            Weak-Topic Radar
+            <span id="weakBadgePill" class="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px]">0</span>
+          </button>
+          <button id="modeVivaBtn" type="button" data-quiz-mode="viva" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+            Viva Simulator
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span id="quizStatsLabel" class="text-xs font-semibold text-slate-600"></span>
+          <button
+            id="retakeQuizBtn"
+            type="button"
+            class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 underline underline-offset-2 cursor-pointer"
+          >
+            Shuffle & Retake
+          </button>
+        </div>
+      </section>
+
+      <!-- Sub-View A: MCQs -->
+      <section id="mcqSection" class="space-y-4"></section>
+
+      <!-- Sub-View B: Flashcards -->
+      <section id="flashcardsSection" class="hidden space-y-4">
+        <div class="m-card rounded-2xl border p-5 sm:p-6">
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-3">
+            <span id="flashcardCounter" class="font-semibold text-slate-700">Card 1 of 1</span>
+            <span id="flashcardMasteryLabel" class="font-semibold text-emerald-600">0 mastered</span>
+          </div>
+
+          <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden mb-5">
+            <div id="flashcardMasteryBar" class="progress-fill h-1.5 rounded-full bg-emerald-500" style="width: 0%"></div>
+          </div>
+
+          <button
+            id="flashcardSurface"
+            type="button"
+            class="flashcard-box w-full min-h-[210px] rounded-2xl border-2 border-indigo-100 bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 p-6 sm:p-8 text-center flex flex-col items-center justify-center gap-3 cursor-pointer shadow-sm"
+          >
+            <span id="flashcardSideTag" class="text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+              Question / Concept
+            </span>
+            <p id="flashcardText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug max-w-xl"></p>
+            <span class="text-xs text-slate-400 mt-1">Click card to flip</span>
+          </button>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button id="prevCardBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                ← Previous
+              </button>
+              <button id="nextCardBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                Next →
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="flipCardBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold border border-indigo-200 transition-colors cursor-pointer">
+                Flip Card
+              </button>
+              <button id="toggleMasteredBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Mark Mastered
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sub-View C: Weak-Topic Radar -->
+      <section id="weakRadarSection" class="hidden space-y-4">
+        <div class="m-card rounded-2xl border p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Weak-Topic Radar (Auto Mistake Log)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">
+                Every MCQ you miss or Viva question marked "Needs Practice" lands here automatically so nothing slips through the cracks.
+              </p>
+            </div>
+            <button id="clearWeakSpotsBtn" type="button" class="self-start sm:self-center text-xs font-semibold text-slate-500 hover:text-rose-600 underline underline-offset-2 cursor-pointer">
+              Clear All
+            </button>
+          </div>
+          <div id="weakSpotsList" class="mt-4 space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- Sub-View D: Viva & Oral Exam Simulator -->
+      <section id="vivaSection" class="hidden space-y-4">
+        <div class="m-card rounded-2xl border p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+                Oral Exam & Lab Viva Drill
+              </span>
+              <h3 class="text-base font-bold text-slate-900 mt-1.5">Viva Simulator</h3>
+              <p class="text-xs text-slate-500">Speak your answer aloud before the 30-second timer runs out, then check the examiner rubric.</p>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-sm font-extrabold tabular-nums">
+                <span id="vivaTimerDisplay">00:30</span>
+              </div>
+              <button id="vivaStartTimerBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">
+                Start 30s
+              </button>
+              <button id="vivaResetTimerBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+            <div id="vivaProgressBar" class="progress-fill h-1.5 rounded-full bg-indigo-600" style="width: 100%"></div>
+          </div>
+
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span id="vivaQuestionCount" class="font-semibold">Prompt 1 of 1</span>
+              <span id="vivaScoreLabel" class="font-semibold text-emerald-600">0 confident</span>
+            </div>
+            <p id="vivaPromptText" class="text-lg font-bold text-slate-900 leading-snug"></p>
+
+            <div id="vivaRubricBox" class="hidden mt-3 pt-3 border-t border-slate-200 space-y-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Examiner Rubric — Key Points to Mention</p>
+              <p id="vivaAnswerText" class="text-sm text-slate-800 leading-relaxed"></p>
+              <div id="vivaKeywordsRow" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="vivaRevealBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold border border-indigo-200 cursor-pointer">
+              Reveal Examiner Rubric
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="vivaWeakBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200 cursor-pointer">
+                Needs Practice → Radar
+              </button>
+              <button id="vivaConfidentBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+                ✓ Nailed It (Next)
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =======================================================
+         MODULE 4: SMART PDF READER
+         ======================================================= -->
+    <div id="pdfView" class="hidden space-y-6">
+      <section class="m-card rounded-2xl border p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Upload a Study PDF</h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Extract text locally in your browser, summarize key points, and ask questions directly from the document.
+            </p>
+          </div>
+          <button
+            id="loadSamplePdfBtn"
+            type="button"
+            class="self-start sm:self-center text-xs font-semibold px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors cursor-pointer"
+          >
+            Load Sample Chapter
+          </button>
+        </div>
+
+        <label
+          for="pdfFileInput"
+          class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-indigo-400 bg-slate-50/70 hover:bg-indigo-50/30 p-4 transition-colors cursor-pointer"
+        >
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <div>
+              <p id="pdfFileNameLabel" class="text-sm font-semibold text-slate-800">Choose a .pdf or .txt file from your device</p>
+              <p id="pdfMetaLabel" class="text-xs text-slate-500 mt-0.5">Processed privately in your browser — nothing leaves your device.</p>
+            </div>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-semibold shrink-0">
+            Browse File
+          </span>
+          <input id="pdfFileInput" type="file" accept=".pdf,.txt,.md" class="hidden" />
+        </label>
+        <p id="pdfStatusError" class="hidden text-xs font-medium text-rose-600 mt-2"></p>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <section class="lg:col-span-6 m-card rounded-2xl border p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Chapter Summary & Key Takeaways</h3>
+              <span id="pdfWordCountBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0 words</span>
+            </div>
+            <ul id="pdfSummaryList" class="mt-3 space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed"></ul>
+
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Key Concepts Detected</p>
+              <div id="pdfKeywordsList" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <button
+            id="sendPdfToQuizBtn"
+            type="button"
+            class="w-full rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2.5 transition-colors cursor-pointer"
+          >
+            Send Chapter to AI Quiz Generator →
+          </button>
+        </section>
+
+        <section class="lg:col-span-6 m-card rounded-2xl border p-5 flex flex-col gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Ask This Document</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Search concepts and get grounded answers with page citations.</p>
+          </div>
+
+          <form id="pdfAskForm" class="flex gap-2">
+            <input
+              id="pdfQuestionInput"
+              type="text"
+              placeholder="e.g., What are the 4 deadlock conditions?"
+              class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
+            >
+              Ask
+            </button>
+          </form>
+
+          <div id="pdfQuickQuestions" class="flex flex-wrap gap-1.5">
+            <button type="button" data-quick-q="What is Round Robin scheduling?" class="quick-q-btn text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 cursor-pointer">
+              Round Robin?
+            </button>
+            <button type="button" data-quick-q="What are the four conditions for deadlock?" class="quick-q-btn text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 cursor-pointer">
+              Deadlock conditions?
+            </button>
+            <button type="button" data-quick-q="How does Banker Algorithm prevent deadlock?" class="quick-q-btn text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 cursor-pointer">
+              Banker's Algorithm?
+            </button>
+          </div>
+
+          <div id="pdfAnswerBox" class="flex-1 rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            Ask a question above to find the most relevant passage from your loaded document.
+          </div>
+        </section>
+      </div>
+
+      <section class="m-card rounded-2xl border p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <h3 class="text-sm font-bold text-slate-900">Extracted Document Text</h3>
+          <div id="pdfPageTabs" class="flex items-center gap-1.5 flex-wrap"></div>
+        </div>
+        <div id="pdfExtractedText" class="mt-3 max-h-64 overflow-y-auto text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line pr-1"></div>
+      </section>
+    </div>
+
+    <!-- =======================================================
+         MODULE 6: CGPA PREDICTOR & FORMULA VAULT
+         ======================================================= -->
+    <div id="toolkitView" class="hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="inline-flex rounded-xl bg-slate-200/80 p-1">
+          <button id="modeCgpaBtn" type="button" data-toolkit-mode="cgpa" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+            CGPA & Target Predictor
+          </button>
+          <button id="modeVaultBtn" type="button" data-toolkit-mode="vault" class="px-4 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer">
+            Formula & Cheat-Sheet Vault
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-View 1: CGPA Predictor -->
+      <div id="cgpaSection" class="space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Semester GPA Calculator -->
+          <section class="lg:col-span-7 m-card rounded-2xl border p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Semester GPA Calculator (10-Point Scale)</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Adjust grades live to see how each course moves your GPA.</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Current GPA</p>
+                <p id="semesterGpaValue" class="text-2xl font-extrabold text-indigo-600 tabular-nums">0.00</p>
+              </div>
+            </div>
+
+            <div id="cgpaCoursesList" class="space-y-2.5"></div>
+
+            <form id="addCourseForm" class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-12 gap-2" novalidate>
+              <input
+                id="courseNameInput"
+                type="text"
+                placeholder="Course name"
+                class="sm:col-span-5 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <input
+                id="courseCreditsInput"
+                type="number"
+                min="1"
+                max="10"
+                value="3"
+                placeholder="Credits"
+                class="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <select
+                id="courseGradeInput"
+                class="sm:col-span-2 rounded-xl border border-slate-300 px-2 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="10">O (10)</option>
+                <option value="9" selected>A+ (9)</option>
+                <option value="8">A (8)</option>
+                <option value="7">B+ (7)</option>
+                <option value="6">B (6)</option>
+                <option value="5">C (5)</option>
+                <option value="0">F (0)</option>
+              </select>
+              <button
+                type="submit"
+                class="sm:col-span-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-2 cursor-pointer"
+              >
+                + Add Course
+              </button>
+            </form>
+          </section>
+
+          <!-- Target CGPA Predictor -->
+          <section class="lg:col-span-5 m-card rounded-2xl border p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-4">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Target CGPA Predictor</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Find out the exact GPA you need in remaining credits to reach your goal.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="prevCgpaInput" class="block text-xs font-medium text-slate-700 mb-1">Current CGPA</label>
+                  <input id="prevCgpaInput" type="number" step="0.05" min="0" max="10" value="8.10" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label for="completedCreditsInput" class="block text-xs font-medium text-slate-700 mb-1">Credits Done</label>
+                  <input id="completedCreditsInput" type="number" min="1" max="250" value="60" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label for="remainingCreditsInput" class="block text-xs font-medium text-slate-700 mb-1">Credits Left</label>
+                  <input id="remainingCreditsInput" type="number" min="1" max="150" value="20" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                  <label for="targetCgpaInput" class="block text-xs font-medium text-slate-700 mb-1">Target CGPA</label>
+                  <input id="targetCgpaInput" type="number" step="0.05" min="1" max="10" value="8.50" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+              </div>
+            </div>
+
+            <div id="cgpaPredictionBox" class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4 space-y-1.5"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Sub-View 2: Formula & Cheat-Sheet Vault -->
+      <div id="vaultSection" class="hidden space-y-5">
+        <section class="m-card rounded-2xl border p-5 no-print">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Pin a Formula or Last-Minute Note</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Build a distraction-free revision sheet for exam morning.</p>
+            </div>
+            <button id="printVaultBtn" type="button" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">
+              Print Revision Sheet
+            </button>
+          </div>
+
+          <form id="addVaultForm" class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-3" novalidate>
+            <div class="sm:col-span-3">
+              <label for="vaultSubjectInput" class="block text-xs font-medium text-slate-700 mb-1">Subject Tag</label>
+              <input id="vaultSubjectInput" type="text" placeholder="e.g., DSA, OS, Math" maxlength="30" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+            </div>
+            <div class="sm:col-span-4">
+              <label for="vaultTitleInput" class="block text-xs font-medium text-slate-700 mb-1">Title</label>
+              <input id="vaultTitleInput" type="text" placeholder="e.g., Master Theorem" maxlength="60" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+            </div>
+            <div class="sm:col-span-5">
+              <label for="vaultFormulaInput" class="block text-xs font-medium text-slate-700 mb-1">Formula / Key Rule</label>
+              <input id="vaultFormulaInput" type="text" placeholder="e.g., T(n) = aT(n/b) + f(n)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" />
+            </div>
+            <div class="sm:col-span-12 flex justify-end">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-semibold cursor-pointer">
+                + Pin to Vault
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <div id="vaultFilterRow" class="flex flex-wrap items-center gap-1.5 no-print"></div>
+        <div id="vaultCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Subtle Toast Feedback -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg border border-white/10"></div>
+
+  <!-- =========================================================
+       3. JAVASCRIPT LOGIC (Complete MERIDIAN Engine)
+       ========================================================= -->
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    const STORAGE_KEY = 'meridian_v1_attendance';
+    const PLANNER_STORAGE_KEY = 'meridian_v2_planner';
+    const QUIZ_STORAGE_KEY = 'meridian_v3_quiz';
+    const PREFS_STORAGE_KEY = 'meridian_v6_prefs';
+    const EXTRAS_STORAGE_KEY = 'meridian_v7_extras';
+
+    function offsetDateISO(daysFromNow) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + daysFromNow);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    const DEFAULT_SUBJECTS = [
+      { id: 'sub-1', name: 'Data Structures & Algorithms', attended: 18, total: 20 },
+      { id: 'sub-2', name: 'Engineering Mathematics', attended: 11, total: 16 },
+      { id: 'sub-3', name: 'Digital Logic Design', attended: 15, total: 20 }
+    ];
+
+    function getDefaultExams() {
+      return [
+        {
+          id: 'ex-1',
+          name: 'Data Structures & Algorithms',
+          date: offsetDateISO(4),
+          topics: [
+            { id: 't-1', title: 'Binary Search Trees & AVL Rotations', done: true },
+            { id: 't-2', title: 'Graph Traversal (BFS & DFS)', done: false },
+            { id: 't-3', title: 'Dijkstra & Shortest Path Algorithms', done: false },
+            { id: 't-4', title: 'Dynamic Programming Fundamentals', done: false }
+          ]
+        },
+        {
+          id: 'ex-2',
+          name: 'Engineering Mathematics',
+          date: offsetDateISO(8),
+          topics: [
+            { id: 't-5', title: 'Eigenvalues & Eigenvectors', done: false },
+            { id: 't-6', title: 'Laplace Transforms', done: true },
+            { id: 't-7', title: 'Fourier Series Applications', done: false }
+          ]
+        },
+        {
+          id: 'ex-3',
+          name: 'Digital Logic Design',
+          date: offsetDateISO(13),
+          topics: [
+            { id: 't-8', title: 'Karnaugh Maps (K-Maps)', done: true },
+            { id: 't-9', title: 'Flip-Flops & Sequential Circuits', done: false },
+            { id: 't-10', title: 'Counters & Shift Registers', done: false }
+          ]
+        }
+      ];
+    }
+
+    const DEFAULT_CGPA_COURSES = [
+      { id: 'c-1', name: 'Data Structures & Algorithms', credits: 4, grade: 9 },
+      { id: 'c-2', name: 'Engineering Mathematics', credits: 4, grade: 8 },
+      { id: 'c-3', name: 'Digital Logic Design', credits: 3, grade: 10 },
+      { id: 'c-4', name: 'Operating Systems', credits: 3, grade: 8 }
+    ];
+
+    const DEFAULT_VAULT_ITEMS = [
+      { id: 'v-1', subject: 'DSA', title: 'Master Theorem', formula: 'T(n) = aT(n/b) + f(n) — Compare f(n) against n^(log_b a)' },
+      { id: 'v-2', subject: 'OS', title: '4 Coffman Deadlock Conditions', formula: 'Mutual Exclusion · Hold & Wait · No Preemption · Circular Wait' },
+      { id: 'v-3', subject: 'DBMS', title: 'Normalization Ladder', formula: '1NF (Atomic) → 2NF (No Partial Dep.) → 3NF (No Transitive Dep.) → BCNF' },
+      { id: 'v-4', subject: 'Networks', title: 'TCP 3-Way Handshake', formula: 'Client → SYN → Server → SYN-ACK → Client → ACK (Connection Open)' }
+    ];
+
+    const SAMPLE_NOTES = {
+      dsa: [
+        'Stack: A linear data structure that follows Last In First Out (LIFO) order for insertion and deletion.',
+        'Queue: A linear data structure that follows First In First Out (FIFO) order, inserting at the rear and removing from the front.',
+        'Binary Search Tree: A hierarchical tree where every left child is smaller and every right child is larger than its parent node.',
+        'Dijkstra Algorithm: A greedy graph algorithm that finds the shortest path from a source vertex to all vertices with non-negative edge weights.',
+        'Hash Table: A key-value data structure that uses a hash function to provide average O(1) time complexity for lookups.'
+      ].join('\n'),
+      os: [
+        'Deadlock: A state where two or more processes wait indefinitely for resources held by each other.',
+        'Virtual Memory: A memory management technique that gives processes the illusion of a large contiguous address space using disk storage.',
+        'Semaphore: A synchronization variable used to control access to shared resources in concurrent programming.',
+        'Context Switching: The process of saving the CPU state of a running process and restoring the state of another scheduled process.',
+        'Paging: A non-contiguous memory allocation scheme that divides physical memory into fixed-size frames and logical memory into pages.'
+      ].join('\n'),
+      cn: [
+        'TCP: A connection-oriented transport protocol that guarantees reliable, ordered delivery of data packets.',
+        'UDP: A connectionless transport protocol designed for low-latency transmission without delivery guarantees.',
+        'DNS: The Domain Name System that translates human-readable domain names into numerical IP addresses.',
+        'HTTP: An application-layer stateless protocol used for transferring web pages and resources between clients and servers.',
+        'Router: A network-layer device that forwards data packets between different computer networks using routing tables.'
+      ].join('\n')
+    };
+
+    const SAMPLE_PDF_DOC = {
+      fileName: 'Chapter_4_CPU_Scheduling_and_Deadlocks.pdf (Sample)',
+      pages: [
+        'Page 1 — CPU Scheduling Fundamentals.\nCPU Scheduling: The operating system mechanism that selects which ready process in memory gets assigned to the CPU next. First-Come First-Served (FCFS) executes processes strictly in arrival order, which is simple to implement but can cause the convoy effect when a long job delays shorter jobs. Shortest Job First (SJF) minimizes average waiting time by picking the process with the smallest next CPU burst.',
+        'Page 2 — Preemptive Scheduling & Round Robin.\nRound Robin: A preemptive CPU scheduling algorithm designed for time-sharing systems where each process receives a fixed time slice called a time quantum. If a process does not finish within its time quantum, it is preempted and placed at the back of the ready queue. Choosing a balanced time quantum prevents excessive context switching overhead while keeping response times fast.',
+        'Page 3 — Deadlocks & Banker Algorithm.\nDeadlock: A permanent blocking condition where a set of processes each hold a resource while waiting for another resource held by another process in the set. The four necessary conditions for deadlock are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. Banker Algorithm: A deadlock avoidance algorithm that tests whether granting a resource request keeps the system in a safe state before allocating it.'
+      ]
+    };
+
+    const KNOWLEDGE_BASE = [
+      {
+        keywords: ['deadlock', 'coffman', 'circular wait', 'mutual exclusion'],
+        title: 'Deadlock in Operating Systems',
+        simple: 'Think of two people in a narrow hallway who both refuse to step aside until the other moves first. In an OS, a deadlock happens when two or more processes hold resources the others need, so every process freezes forever.',
+        steps: [
+          'Process A locks Resource 1 and requests Resource 2.',
+          'Process B locks Resource 2 and requests Resource 1.',
+          'Neither process releases its resource, creating a circular wait.',
+          'The OS resolves or avoids this via prevention, Banker’s Algorithm, or detection & recovery.'
+        ],
+        exam: {
+          definition: 'A deadlock is a permanent blocking state in which a set of processes are each waiting for a resource currently held by another process in the same set.',
+          points: [
+            'Mutual Exclusion: At least one resource must be held in a non-shareable mode.',
+            'Hold and Wait: A process holds at least one resource while waiting for additional resources.',
+            'No Preemption: Resources cannot be forcibly taken away; they must be released voluntarily.',
+            'Circular Wait: A closed chain of processes exists where each waits for a resource held by the next.'
+          ],
+          example: 'Example: Process P1 holds the Printer and waits for the Tape Drive, while P2 holds the Tape Drive and waits for the Printer.',
+          conclusion: 'Breaking any one of the four Coffman conditions guarantees that a deadlock cannot occur.'
+        }
+      },
+      {
+        keywords: ['tcp', 'udp', 'transport', 'handshake'],
+        title: 'TCP vs. UDP (Transport Layer Protocols)',
+        simple: 'TCP is like sending a registered courier package with a signature—slower, but guaranteed to arrive in order. UDP is like shouting across a room or streaming live sports—super fast, and you don’t stop if one word gets lost.',
+        steps: [
+          'TCP establishes a connection using a 3-way handshake (SYN, SYN-ACK, ACK).',
+          'TCP numbers packets, checks for errors, and retransmits any lost segments.',
+          'UDP skips the handshake and sends datagrams immediately with minimal header overhead.',
+          'Choose TCP for web/email/files; choose UDP for gaming, VoIP, and live video.'
+        ],
+        exam: {
+          definition: 'TCP (Transmission Control Protocol) is a connection-oriented, reliable transport protocol, whereas UDP (User Datagram Protocol) is a connectionless, lightweight transport protocol.',
+          points: [
+            'Reliability: TCP guarantees ordered, lossless delivery via acknowledgments and retransmissions; UDP offers best-effort delivery.',
+            'Header Size: TCP uses a 20-byte minimum header; UDP uses a compact 8-byte header.',
+            'Speed & Flow Control: TCP includes congestion and flow control (slightly slower); UDP prioritizes low latency.',
+            'Use Cases: TCP powers HTTP/HTTPS, SSH, and SMTP; UDP powers DNS, DHCP, VoIP, and online gaming.'
+          ],
+          example: 'Example: Loading a banking webpage uses TCP so no data is missing, while a live video call uses UDP so lag stays minimal.',
+          conclusion: 'TCP trades speed for accuracy, while UDP trades reliability for real-time speed.'
+        }
+      },
+      {
+        keywords: ['recursion', 'recursive', 'base case', 'call stack'],
+        title: 'Recursion in Programming',
+        simple: 'Imagine standing between two mirrors or opening Russian nesting dolls—each doll contains a smaller copy of itself until you hit the tiniest solid doll. Recursion is a function calling itself on a smaller piece of the problem until it hits a stopping rule (the base case).',
+        steps: [
+          'Define the Base Case: the smallest input where the answer is already known (stops infinite loops).',
+          'Define the Recursive Case: break the problem into a smaller version of the same problem.',
+          'Each recursive call is pushed onto the Call Stack until the base case is reached.',
+          'Results unwind back up the stack to build the final answer.'
+        ],
+        exam: {
+          definition: 'Recursion is a problem-solving technique in which a function directly or indirectly invokes itself on smaller subproblems until a terminating base condition is met.',
+          points: [
+            'Base Case: Essential stopping condition that prevents infinite recursion and stack overflow.',
+            'Recursive Step: Reduces problem size toward the base case on every call.',
+            'Memory Overhead: Each call consumes a stack frame on the system call stack (O(n) auxiliary space for depth n).',
+            'Applications: Tree traversals, Divide-and-Conquer (Merge Sort, Quick Sort), and Dynamic Programming.'
+          ],
+          example: 'Example: factorial(n) = 1 if n <= 1 (base case), else n * factorial(n - 1).',
+          conclusion: 'Recursion yields clean, concise code for hierarchical problems, though iteration may save stack memory.'
+        }
+      },
+      {
+        keywords: ['big-o', 'big o', 'complexity', 'time complexity', 'asymptotic'],
+        title: 'Big-O Notation (Time Complexity)',
+        simple: 'Big-O measures how fast an algorithm slows down as your input grows huge—like comparing how long it takes to find a name in a sorted phonebook (Binary Search, O(log n)) versus checking every page one by one (Linear Search, O(n)).',
+        steps: [
+          'Count how the number of basic operations grows as input size n increases.',
+          'Drop constant multipliers (e.g., 3n becomes n).',
+          'Keep only the fastest-growing dominant term (e.g., n² + 5n + 10 becomes O(n²)).',
+          'Compare against standard classes: O(1) < O(log n) < O(n) < O(n log n) < O(n²).'
+        ],
+        exam: {
+          definition: 'Big-O notation (O) describes the asymptotic upper bound of an algorithm’s running time or space requirement as a function of input size n.',
+          points: [
+            'O(1) Constant: Execution time does not depend on input size (e.g., array index lookup).',
+            'O(log n) Logarithmic: Input size halves at each step (e.g., Binary Search).',
+            'O(n) Linear & O(n log n) Linearithmic: Single pass (Linear Search) vs. efficient sorting (Merge Sort).',
+            'O(n²) Quadratic: Nested loops over n elements (e.g., Bubble Sort, Insertion Sort worst case).'
+          ],
+          example: 'Example: A nested loop running n times inside an outer loop of n times performs n × n steps, giving O(n²) time complexity.',
+          conclusion: 'Big-O lets engineers compare algorithm scalability independently of hardware or programming language.'
+        }
+      },
+      {
+        keywords: ['normalization', '1nf', '2nf', '3nf', 'bcnf', 'dbms', 'database'],
+        title: 'Database Normalization (DBMS)',
+        simple: 'Normalization is like organizing a messy notebook into neat, separate tables so you never have to write the same student’s address ten times—and if they move, you only update it in one place.',
+        steps: [
+          '1NF (First Normal Form): Remove repeating groups so every cell holds a single atomic value.',
+          '2NF (Second Normal Form): Be in 1NF and remove partial dependencies on part of a composite key.',
+          '3NF (Third Normal Form): Be in 2NF and remove transitive dependencies between non-key columns.',
+          'BCNF: Ensure every determinant in a functional dependency is a candidate key.'
+        ],
+        exam: {
+          definition: 'Normalization is a systematic database design process that decomposes tables to minimize data redundancy and eliminate insertion, update, and deletion anomalies.',
+          points: [
+            '1NF: Every attribute contains atomic (indivisible) values with no repeating groups.',
+            '2NF: Satisfies 1NF and every non-prime attribute is fully functionally dependent on the entire primary key.',
+            '3NF: Satisfies 2NF and no non-prime attribute is transitively dependent on the primary key.',
+            'Benefits: Preserves data integrity, reduces storage duplication, and simplifies updates.'
+          ],
+          example: 'Example: Splitting a Student_Courses table into Students(StudentID, Name) and Enrollments(StudentID, CourseID) prevents repeating a student’s name for every course.',
+          conclusion: 'Most production relational databases target 3NF or BCNF to balance integrity with query performance.'
+        }
+      }
+    ];
+
+    // App State
+    let activeTab = 'hub'; // Open on the unified Readiness Hub!
+    let prefs = { theme: 'light', sessionsToday: 0 };
+    let pomoState = {
+      presetMinutes: 25,
+      remainingSeconds: 25 * 60,
+      running: false,
+      intervalId: null,
+      drawerOpen: false
+    };
+    let state = { target: 75, subjects: [] };
+    let plannerState = { availableHours: 2, exams: [] };
+    let quizState = {
+      notes: SAMPLE_NOTES.dsa,
+      mode: 'mcq', // 'mcq' | 'flashcards' | 'weak' | 'viva'
+      items: [],
+      cardIndex: 0,
+      flipped: false
+    };
+    let vivaState = {
+      index: 0,
+      revealed: false,
+      secondsLeft: 30,
+      running: false,
+      intervalId: null,
+      confidentCount: 0
+    };
+    let extrasState = {
+      weakSpots: [],
+      cgpaCourses: [],
+      vaultItems: [],
+      vaultFilter: 'All',
+      toolkitMode: 'cgpa' // 'cgpa' | 'vault'
+    };
+    let pdfState = {
+      fileName: SAMPLE_PDF_DOC.fileName,
+      pages: [...SAMPLE_PDF_DOC.pages],
+      selectedPage: 0
+    };
+    let companionState = {
+      mode: 'exam',
+      apiKey: '',
+      isLoading: false,
+      messages: [
+        {
+          id: 'msg-welcome',
+          role: 'assistant',
+          modeLabel: 'MERIDIAN Tutor',
+          text: 'Welcome to MERIDIAN! Pick an answer style above (Simplify Concept, Step-by-Step, or Exam-Oriented Answer) and ask me any study question—or click one of the quick topics below to see an instant response.'
+        }
+      ]
+    };
+    let toastTimer = null;
+
+    function loadState() {
+      try {
+        const rawPrefs = localStorage.getItem(PREFS_STORAGE_KEY);
+        if (rawPrefs) {
+          const parsed = JSON.parse(rawPrefs);
+          if (parsed) {
+            prefs.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+            prefs.sessionsToday = Number(parsed.sessionsToday) || 0;
+          }
+        }
+      } catch (err) {}
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.subjects)) {
+            state.target = Number(parsed.target) || 75;
+            state.subjects = parsed.subjects;
+          } else {
+            state = { target: 75, subjects: DEFAULT_SUBJECTS.map(s => ({ ...s })) };
+          }
+        } else {
+          state = { target: 75, subjects: DEFAULT_SUBJECTS.map(s => ({ ...s })) };
+        }
+      } catch (err) {
+        state = { target: 75, subjects: DEFAULT_SUBJECTS.map(s => ({ ...s })) };
+      }
+
+      try {
+        const rawPlanner = localStorage.getItem(PLANNER_STORAGE_KEY);
+        if (rawPlanner) {
+          const parsed = JSON.parse(rawPlanner);
+          if (parsed && Array.isArray(parsed.exams)) {
+            plannerState.availableHours = Number(parsed.availableHours) || 2;
+            plannerState.exams = parsed.exams;
+          } else {
+            plannerState = { availableHours: 2, exams: getDefaultExams() };
+          }
+        } else {
+          plannerState = { availableHours: 2, exams: getDefaultExams() };
+        }
+      } catch (err) {
+        plannerState = { availableHours: 2, exams: getDefaultExams() };
+      }
+
+      try {
+        const rawQuiz = localStorage.getItem(QUIZ_STORAGE_KEY);
+        if (rawQuiz) {
+          const parsed = JSON.parse(rawQuiz);
+          if (parsed && typeof parsed.notes === 'string' && parsed.notes.trim()) {
+            quizState.notes = parsed.notes;
+          }
+        }
+      } catch (err) {}
+
+      try {
+        const rawExtras = localStorage.getItem(EXTRAS_STORAGE_KEY);
+        if (rawExtras) {
+          const parsed = JSON.parse(rawExtras);
+          if (parsed) {
+            extrasState.weakSpots = Array.isArray(parsed.weakSpots) ? parsed.weakSpots : [];
+            extrasState.cgpaCourses = Array.isArray(parsed.cgpaCourses) && parsed.cgpaCourses.length
+              ? parsed.cgpaCourses
+              : DEFAULT_CGPA_COURSES.map(c => ({ ...c }));
+            extrasState.vaultItems = Array.isArray(parsed.vaultItems) && parsed.vaultItems.length
+              ? parsed.vaultItems
+              : DEFAULT_VAULT_ITEMS.map(v => ({ ...v }));
+            return;
+          }
+        }
+      } catch (err) {}
+
+      extrasState.weakSpots = [];
+      extrasState.cgpaCourses = DEFAULT_CGPA_COURSES.map(c => ({ ...c }));
+      extrasState.vaultItems = DEFAULT_VAULT_ITEMS.map(v => ({ ...v }));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(PREFS_STORAGE_KEY, JSON.stringify(prefs));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(PLANNER_STORAGE_KEY, JSON.stringify(plannerState));
+        localStorage.setItem(QUIZ_STORAGE_KEY, JSON.stringify({ notes: quizState.notes }));
+        localStorage.setItem(EXTRAS_STORAGE_KEY, JSON.stringify({
+          weakSpots: extrasState.weakSpots,
+          cgpaCourses: extrasState.cgpaCourses,
+          vaultItems: extrasState.vaultItems
+        }));
+      } catch (err) {}
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden', 'toast-enter');
+      void toast.offsetWidth;
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Copied to clipboard');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to clipboard');
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================
+    // THEME & POMODORO FOCUS STUDIO
+    // =========================================================
+    function applyTheme() {
+      const isDark = prefs.theme === 'dark';
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = isDark ? 'Light' : 'Dark';
+    }
+
+    function playCompletionChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.6);
+      } catch (err) {}
+    }
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function syncFocusTopicDropdown() {
+      const select = document.getElementById('focusTopicSelect');
+      const currentVal = select.value;
+      const options = [];
+
+      plannerState.exams.forEach(exam => {
+        exam.topics.filter(t => !t.done).forEach(topic => {
+          options.push(`${topic.title} (${exam.name})`);
+        });
+      });
+
+      if (options.length === 0) options.push('General Study Session');
+      select.innerHTML = options.map(opt => `<option value="${escapeHtml(opt)}" class="text-slate-900">${escapeHtml(opt)}</option>`).join('');
+      if (options.includes(currentVal)) select.value = currentVal;
+    }
+
+    function renderPomodoro() {
+      const timeStr = formatMMSS(pomoState.remainingSeconds);
+      document.getElementById('timerDisplay').textContent = timeStr;
+      document.getElementById('headerTimerLabel').textContent = pomoState.running
+        ? `Focusing · ${timeStr}`
+        : `Focus Timer · ${timeStr}`;
+
+      const dot = document.getElementById('headerTimerDot');
+      dot.className = pomoState.running
+        ? 'w-2 h-2 rounded-full bg-amber-400 animate-pulse'
+        : 'w-2 h-2 rounded-full bg-emerald-400';
+
+      const totalSec = pomoState.presetMinutes * 60;
+      const progress = totalSec > 0 ? pomoState.remainingSeconds / totalSec : 0;
+      document.getElementById('timerProgressRing').style.strokeDashoffset = String(169.65 * (1 - progress));
+
+      const startBtn = document.getElementById('pomoStartPauseBtn');
+      startBtn.textContent = pomoState.running ? 'Pause' : 'Start Focus';
+      startBtn.className = pomoState.running
+        ? 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold shadow-sm transition-colors cursor-pointer'
+        : 'px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer';
+
+      document.getElementById('pomodoroSessionsBadge').textContent =
+        `${prefs.sessionsToday} ${prefs.sessionsToday === 1 ? 'session' : 'sessions'} completed today`;
+
+      document.querySelectorAll('.pomo-preset-btn').forEach(btn => {
+        const mins = Number(btn.getAttribute('data-pomo-preset'));
+        btn.className = mins === pomoState.presetMinutes
+          ? 'pomo-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-indigo-500 text-white transition-colors cursor-pointer'
+          : 'pomo-preset-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-300 hover:text-white transition-colors cursor-pointer';
+      });
+
+      document.getElementById('pomodoroDrawer').classList.toggle('hidden', !pomoState.drawerOpen);
+    }
+
+    function stopPomodoroInterval() {
+      if (pomoState.intervalId !== null) {
+        clearInterval(pomoState.intervalId);
+        pomoState.intervalId = null;
+      }
+      pomoState.running = false;
+    }
+
+    function togglePomodoroRunning() {
+      if (pomoState.running) {
+        stopPomodoroInterval();
+        renderPomodoro();
+        return;
+      }
+      stopPomodoroInterval();
+      pomoState.running = true;
+      pomoState.intervalId = setInterval(() => {
+        if (pomoState.remainingSeconds > 0) {
+          pomoState.remainingSeconds -= 1;
+          renderPomodoro();
+        } else {
+          stopPomodoroInterval();
+          playCompletionChime();
+          if (pomoState.presetMinutes >= 25) {
+            prefs.sessionsToday += 1;
+            saveState();
+          }
+          pomoState.remainingSeconds = pomoState.presetMinutes * 60;
+          renderPomodoro();
+          showToast('Focus session complete! Great work.');
+        }
+      }, 1000);
+      renderPomodoro();
+    }
+
+    // =========================================================
+    // NAVIGATION LOGIC
+    // =========================================================
+    function setActiveTab(tab) {
+      activeTab = tab;
+      const views = {
+        hub: document.getElementById('hubView'),
+        companion: document.getElementById('companionView'),
+        pdf: document.getElementById('pdfView'),
+        attendance: document.getElementById('attendanceView'),
+        quiz: document.getElementById('quizView'),
+        planner: document.getElementById('plannerView'),
+        toolkit: document.getElementById('toolkitView')
+      };
+      const buttons = {
+        hub: document.getElementById('tabHub'),
+        companion: document.getElementById('tabCompanion'),
+        pdf: document.getElementById('tabPdf'),
+        attendance: document.getElementById('tabAttendance'),
+        quiz: document.getElementById('tabQuiz'),
+        planner: document.getElementById('tabPlanner'),
+        toolkit: document.getElementById('tabToolkit')
+      };
+
+      const activeClasses = 'tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 border-indigo-400 text-white transition-colors whitespace-nowrap cursor-pointer';
+      const inactiveClasses = 'tab-btn inline-flex items-center gap-1 px-2 py-3 text-[11px] font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap cursor-pointer';
+
+      Object.keys(views).forEach(key => {
+        if (key === tab) {
+          views[key].classList.remove('hidden');
+          buttons[key].className = activeClasses;
+        } else {
+          views[key].classList.add('hidden');
+          buttons[key].className = inactiveClasses;
+        }
+      });
+
+      if (tab === 'hub') renderHub();
+    }
+
+    // =========================================================
+    // MODULE 0: EXAM READINESS HUB + BACKUP / RESTORE
+    // =========================================================
+    function computeSemesterGpa() {
+      const totalCredits = extrasState.cgpaCourses.reduce((s, c) => s + (Number(c.credits) || 0), 0);
+      if (totalCredits === 0) return 0;
+      const weighted = extrasState.cgpaCourses.reduce((s, c) => s + (Number(c.credits) || 0) * (Number(c.grade) || 0), 0);
+      return weighted / totalCredits;
+    }
+
+    function renderHub() {
+      // Quiz accuracy / mastery baseline
+      const answered = quizState.items.filter(q => q.selectedOption !== null);
+      const correct = answered.filter(q => q.selectedOption === q.definition).length;
+      const mastered = quizState.items.filter(q => q.mastered).length;
+      let quizPct = 70;
+      if (answered.length > 0) {
+        quizPct = Math.round((correct / answered.length) * 100);
+      } else if (quizState.items.length > 0 && mastered > 0) {
+        quizPct = Math.round((mastered / quizState.items.length) * 100);
+      }
+
+      // Overall attendance fallback
+      const totalAtt = state.subjects.reduce((s, x) => s + x.attended, 0);
+      const totalHeld = state.subjects.reduce((s, x) => s + x.total, 0);
+      const avgAttPct = totalHeld > 0 ? Math.round((totalAtt / totalHeld) * 100) : 75;
+
+      // Build unified subject list from Exams + Attendance subjects
+      const namesSet = new Set();
+      plannerState.exams.forEach(ex => namesSet.add(ex.name));
+      state.subjects.forEach(sub => namesSet.add(sub.name));
+
+      const cards = [];
+      namesSet.forEach(name => {
+        const sub = state.subjects.find(s => s.name.toLowerCase() === name.toLowerCase());
+        const exam = plannerState.exams.find(e => e.name.toLowerCase() === name.toLowerCase());
+
+        const attPct = sub && sub.total > 0 ? Math.round((sub.attended / sub.total) * 100) : avgAttPct;
+        let sylPct = 100;
+        let pendingCount = 0;
+        let daysLeft = null;
+
+        if (exam && exam.topics.length > 0) {
+          const done = exam.topics.filter(t => t.done).length;
+          pendingCount = exam.topics.length - done;
+          sylPct = Math.round((done / exam.topics.length) * 100);
+          daysLeft = daysUntil(exam.date);
+        }
+
+        const score = Math.round(attPct * 0.35 + sylPct * 0.45 + quizPct * 0.20);
+        let tip = 'Great momentum — keep reviewing flashcards to lock this in.';
+        if (attPct < state.target) {
+          tip = `Attendance is at ${attPct}% (below ${state.target}% target) — prioritize attending next classes.`;
+        } else if (pendingCount > 0) {
+          tip = `${pendingCount} syllabus ${pendingCount === 1 ? 'topic' : 'topics'} remaining${daysLeft !== null ? ` with ${daysLeft}d until exam` : ''}.`;
+        }
+
+        cards.push({ name, score, attPct, sylPct, quizPct, tip, daysLeft });
+      });
+
+      cards.sort((a, b) => a.score - b.score);
+
+      const overallScore = cards.length > 0
+        ? Math.round(cards.reduce((s, c) => s + c.score, 0) / cards.length)
+        : 0;
+
+      document.getElementById('overallReadinessScore').textContent = overallScore;
+      const ring = document.getElementById('readinessRing');
+      ring.style.strokeDashoffset = String(251.33 * (1 - overallScore / 100));
+      ring.setAttribute('stroke', overallScore >= 75 ? '#34d399' : overallScore >= 55 ? '#fbbf24' : '#fb7185');
+
+      const pill = document.getElementById('readinessStatusPill');
+      if (overallScore >= 75) {
+        pill.textContent = 'Exam Ready';
+        pill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+      } else if (overallScore >= 55) {
+        pill.textContent = 'Building Momentum';
+        pill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30';
+      } else {
+        pill.textContent = 'Needs Attention';
+        pill.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30';
+      }
+
+      // Quick Launcher Stats
+      const weakLen = extrasState.weakSpots.length;
+      document.getElementById('hubWeakCount').textContent = `${weakLen} ${weakLen === 1 ? 'weak spot' : 'weak spots'}`;
+      document.getElementById('hubGpaLabel').textContent = `GPA: ${computeSemesterGpa().toFixed(2)} / 10`;
+      document.getElementById('hubVaultCount').textContent = `${extrasState.vaultItems.length} pinned cards`;
+
+      const grid = document.getElementById('hubSubjectsGrid');
+      if (cards.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-3 m-card rounded-2xl border border-dashed p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">Add subjects or exams to calculate your Readiness Score.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = cards.map(c => {
+        const badgeTone = c.score >= 75
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : c.score >= 55
+            ? 'bg-amber-50 text-amber-700 border-amber-200'
+            : 'bg-rose-50 text-rose-700 border-rose-200';
+
+        return `
+          <article class="m-card rounded-2xl border p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h4 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(c.name)}</h4>
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border shrink-0 ${badgeTone}">
+                  ${c.score}/100
+                </span>
+              </div>
+
+              <div class="mt-3 space-y-2 text-[11px]">
+                <div>
+                  <div class="flex justify-between text-slate-500 mb-0.5"><span>Attendance</span><span class="font-semibold text-slate-700">${c.attPct}%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-1.5 rounded-full bg-emerald-500" style="width:${c.attPct}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-slate-500 mb-0.5"><span>Syllabus</span><span class="font-semibold text-slate-700">${c.sylPct}%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-1.5 rounded-full bg-indigo-500" style="width:${c.sylPct}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-slate-500 mb-0.5"><span>Quiz Mastery</span><span class="font-semibold text-slate-700">${c.quizPct}%</span></div>
+                  <div class="h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-1.5 rounded-full bg-violet-500" style="width:${c.quizPct}%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 leading-relaxed">
+              ${escapeHtml(c.tip)}
+            </p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        app: 'MERIDIAN',
+        exportedAt: new Date().toISOString(),
+        prefs,
+        attendance: state,
+        planner: plannerState,
+        quizNotes: quizState.notes,
+        extras: {
+          weakSpots: extrasState.weakSpots,
+          cgpaCourses: extrasState.cgpaCourses,
+          vaultItems: extrasState.vaultItems
+        }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `meridian-backup-${offsetDateISO(0)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Study profile backup downloaded');
+    }
+
+    async function importBackupJson(file) {
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!data || data.app !== 'MERIDIAN') {
+          throw new Error('That file is not a valid MERIDIAN backup.');
+        }
+        if (data.prefs) prefs = { theme: data.prefs.theme === 'dark' ? 'dark' : 'light', sessionsToday: Number(data.prefs.sessionsToday) || 0 };
+        if (data.attendance && Array.isArray(data.attendance.subjects)) state = data.attendance;
+        if (data.planner && Array.isArray(data.planner.exams)) plannerState = data.planner;
+        if (typeof data.quizNotes === 'string') {
+          quizState.notes = data.quizNotes;
+          generateQuizFromNotes(quizState.notes);
+        }
+        if (data.extras) {
+          if (Array.isArray(data.extras.weakSpots)) extrasState.weakSpots = data.extras.weakSpots;
+          if (Array.isArray(data.extras.cgpaCourses)) extrasState.cgpaCourses = data.extras.cgpaCourses;
+          if (Array.isArray(data.extras.vaultItems)) extrasState.vaultItems = data.extras.vaultItems;
+        }
+        saveState();
+        renderAll();
+        showToast('MERIDIAN study profile restored!');
+      } catch (err) {
+        showToast(err.message || 'Could not restore backup file');
+      }
+    }
+
+    // =========================================================
+    // MODULE 5: AI ACADEMIC COMPANION
+    // =========================================================
+    function getModeLabel(mode) {
+      if (mode === 'simplify') return 'Simplified Explanation';
+      if (mode === 'step') return 'Step-by-Step Guide';
+      return 'Exam-Oriented Answer';
+    }
+
+    function generateLocalTutorReply(question, mode) {
+      const qLower = question.toLowerCase();
+      const match = KNOWLEDGE_BASE.find(entry => entry.keywords.some(kw => qLower.includes(kw)));
+
+      if (match) {
+        if (mode === 'simplify') {
+          return `${match.title} (Made Simple)\n\n${match.simple}\n\nQuick takeaway: ${match.exam.conclusion}`;
+        }
+        if (mode === 'step') {
+          return `${match.title} — Step-by-Step\n\n${match.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n${match.exam.example}`;
+        }
+        return `${match.title} — Exam-Oriented Answer\n\nDefinition:\n${match.exam.definition}\n\nKey Points:\n${match.exam.points.map(p => `• ${p}`).join('\n')}\n\n${match.exam.example}\n\nConclusion:\n${match.exam.conclusion}`;
+      }
+
+      const pdfMatch = answerDocumentQuestion(question, pdfState.pages);
+      if (pdfMatch && pdfMatch.hits >= 1) {
+        if (mode === 'exam') {
+          return `From Your Loaded Document (Page ${pdfMatch.page}) — Exam Format\n\nCore Concept:\n${pdfMatch.text}\n\nHow to frame this for full marks:\n• Start with the 1-sentence definition above.\n• Highlight key terms and give one concrete example.\n• Close with why this concept matters in practice.`;
+        }
+        return `From Your Loaded Document (Page ${pdfMatch.page}):\n\n${pdfMatch.text}\n\nTip: Switch to "Exam-Oriented Answer" or add a live Gemini API key above for deeper open-ended explanations.`;
+      }
+
+      const cleanTopic = question.replace(/^(explain|what is|define|how does|tell me about)\s+/i, '').replace(/[?]+$/, '').trim() || question;
+      if (mode === 'exam') {
+        return `Exam Answer Blueprint for "${cleanTopic}"\n\n1. Definition (1–2 lines): State clearly what ${cleanTopic} is and which subject domain it belongs to.\n2. Core Mechanism / Key Points (3–4 bullets): Break down how ${cleanTopic} works, its rules, or its main components.\n3. Example or Diagram: Sketch a quick labeled example to earn full application marks.\n4. Conclusion (1 line): Summarize its main advantage or real-world impact.\n\nWant a full custom AI answer on any topic? Click "Built-in Tutor (Add Live AI Key)" above to connect Gemini.`;
+      }
+      if (mode === 'step') {
+        return `Step-by-Step Study Guide for "${cleanTopic}"\n\n1. Core Idea: Identify the exact problem ${cleanTopic} solves.\n2. Key Components: List the 2–3 main parts or formulas involved.\n3. Walkthrough: Trace one small example by hand from start to finish.\n4. Self-Check: Explain ${cleanTopic} aloud in one sentence without looking at notes.\n\nTip: Upload your chapter PDF in Smart PDF Reader or connect a live Gemini API key above for detailed answers on "${cleanTopic}".`;
+      }
+      return `Quick Way to Grasp "${cleanTopic}"\n\nStart by asking three questions: What problem does ${cleanTopic} solve? What real-world analogy behaves similarly? And what breaks if you remove it?\n\nTip: You can also upload your lecture PDF in the Smart PDF Reader tab (so I can answer directly from your syllabus) or add a live Gemini API key above.`;
+    }
+
+    async function callLiveGemini(question, mode, apiKey) {
+      const styleInstruction = mode === 'simplify'
+        ? 'Explain simply with a clear real-world analogy in under 140 words.'
+        : mode === 'step'
+          ? 'Explain as a clear, numbered step-by-step guide in under 180 words.'
+          : 'Write a crisp, high-scoring university exam-oriented answer with Definition, Key Points (bullets), Example, and Conclusion.';
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `You are MERIDIAN, an AI academic companion for students. ${styleInstruction}\n\nStudent question: ${question}`
+            }]
+          }]
+        })
+      });
+
+      if (!res.ok) throw new Error(`API returned status ${res.status}`);
+      const data = await res.json();
+      const text = data && data.candidates && data.candidates[0] &&
+        data.candidates[0].content && data.candidates[0].content.parts &&
+        data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+      if (!text) throw new Error('Empty response from Gemini API');
+      return text.trim();
+    }
+
+    function renderCompanion() {
+      document.querySelectorAll('.ai-mode-btn').forEach(btn => {
+        const m = btn.getAttribute('data-ai-mode');
+        btn.className = m === companionState.mode
+          ? 'ai-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-indigo-600 bg-indigo-600 text-white shadow-sm transition-colors cursor-pointer'
+          : 'ai-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-700 transition-colors cursor-pointer';
+      });
+
+      const dot = document.getElementById('apiStatusDot');
+      const label = document.getElementById('apiStatusLabel');
+      if (companionState.apiKey) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = 'Live Gemini AI Connected';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-500';
+        label.textContent = 'Built-in Tutor (Add Live AI Key)';
+      }
+
+      const feed = document.getElementById('chatMessages');
+      feed.innerHTML = companionState.messages.map(msg => {
+        if (msg.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-4 py-2.5 text-xs sm:text-sm shadow-sm">
+                ${escapeHtml(msg.text)}
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-slate-900 text-indigo-300 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5 border border-indigo-400/20">
+              M
+            </div>
+            <div class="max-w-[88%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 px-4 py-3 shadow-sm space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">
+                  ${escapeHtml(msg.modeLabel || 'MERIDIAN')}
+                </span>
+                <button type="button" data-copy-msg="${escapeHtml(msg.id)}" class="text-[11px] font-medium text-slate-400 hover:text-indigo-600 cursor-pointer">
+                  Copy
+                </button>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(msg.text)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (companionState.isLoading) {
+        feed.innerHTML += `
+          <div class="flex items-center gap-2.5 text-xs text-slate-500 pl-1">
+            <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+            MERIDIAN is thinking...
+          </div>
+        `;
+      }
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    async function handleCompanionAsk(rawQuestion) {
+      const question = rawQuestion.trim();
+      if (!question || companionState.isLoading) return;
+
+      companionState.messages.push({ id: 'u-' + Date.now(), role: 'user', text: question });
+      const mode = companionState.mode;
+      const modeLabel = getModeLabel(mode);
+
+      if (companionState.apiKey) {
+        companionState.isLoading = true;
+        renderCompanion();
+        try {
+          const reply = await callLiveGemini(question, mode, companionState.apiKey);
+          companionState.messages.push({ id: 'a-' + Date.now(), role: 'assistant', modeLabel: `${modeLabel} · Live Gemini`, text: reply });
+        } catch (err) {
+          const fallback = generateLocalTutorReply(question, mode);
+          companionState.messages.push({ id: 'a-' + Date.now(), role: 'assistant', modeLabel: `${modeLabel} · Built-in Fallback`, text: `${fallback}\n\n(Live API note: ${err.message})` });
+        } finally {
+          companionState.isLoading = false;
+          renderCompanion();
+        }
+      } else {
+        const reply = generateLocalTutorReply(question, mode);
+        companionState.messages.push({ id: 'a-' + Date.now(), role: 'assistant', modeLabel, text: reply });
+        renderCompanion();
+      }
+    }
+
+    // =========================================================
+    // MODULE 1: ATTENDANCE INTELLIGENCE
+    // =========================================================
+    function analyzeSubject(subject, targetPercent) {
+      const { attended, total } = subject;
+      if (total === 0) {
+        return { percent: null, status: 'neutral', badge: 'Not Started', insight: 'Log your first class to calculate attendance predictions.' };
+      }
+
+      const percent = (attended / total) * 100;
+      const T = targetPercent / 100;
+
+      if (percent < targetPercent) {
+        const needed = Math.max(1, Math.ceil((T * total - attended) / (1 - T)));
+        return {
+          percent, status: 'risk', badge: 'Low Attendance', needed,
+          insight: `Attend the next ${needed} ${needed === 1 ? 'class' : 'classes'} in a row to reach ${targetPercent}%.`
+        };
+      }
+
+      const canMiss = Math.max(0, Math.floor(attended / T - total));
+      if (canMiss === 0) {
+        return {
+          percent, status: 'borderline', badge: 'On Track', canMiss: 0,
+          insight: `Right on target — avoid missing the next class to stay at ${targetPercent}%.`
+        };
+      }
+
+      return {
+        percent, status: 'safe', badge: 'Safe', canMiss,
+        insight: `You can safely miss ${canMiss} more ${canMiss === 1 ? 'class' : 'classes'} and stay above ${targetPercent}%.`
+      };
+    }
+
+    function renderAttendance() {
+      document.getElementById('targetRange').value = state.target;
+      document.getElementById('targetValueLabel').textContent = `${state.target}%`;
+
+      let totalAttended = 0, totalHeld = 0, safeCount = 0;
+      const riskSubjects = [];
+      const container = document.getElementById('subjectsContainer');
+      const emptyState = document.getElementById('emptyState');
+
+      if (state.subjects.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        container.innerHTML = state.subjects.map(subject => {
+          totalAttended += subject.attended;
+          totalHeld += subject.total;
+          const info = analyzeSubject(subject, state.target);
+
+          if (info.status === 'risk') riskSubjects.push({ name: subject.name, needed: info.needed });
+          else if (info.status === 'safe' || info.status === 'borderline') safeCount += 1;
+
+          const percentDisplay = info.percent === null ? '—' : `${info.percent.toFixed(1)}%`;
+          const barWidth = info.percent === null ? 0 : Math.min(100, Math.max(0, info.percent));
+
+          let badgeClasses = 'bg-slate-100 text-slate-600';
+          let barColor = 'bg-slate-400';
+          let insightBg = 'bg-slate-50 text-slate-600 border-slate-200';
+
+          if (info.status === 'safe') {
+            badgeClasses = 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+            barColor = 'bg-emerald-500';
+            insightBg = 'bg-emerald-50/70 text-emerald-800 border-emerald-200';
+          } else if (info.status === 'borderline') {
+            badgeClasses = 'bg-amber-50 text-amber-700 border border-amber-200';
+            barColor = 'bg-amber-500';
+            insightBg = 'bg-amber-50/70 text-amber-800 border-amber-200';
+          } else if (info.status === 'risk') {
+            badgeClasses = 'bg-rose-50 text-rose-700 border border-rose-200';
+            barColor = 'bg-rose-500';
+            insightBg = 'bg-rose-50/70 text-rose-800 border-rose-200';
+          }
+
+          return `
+            <article class="m-card rounded-2xl border p-4 sm:p-5" data-id="${escapeHtml(subject.id)}">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="text-base font-bold text-slate-900 truncate">${escapeHtml(subject.name)}</h3>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeClasses}">${info.badge}</span>
+                  </div>
+                  <p class="text-xs text-slate-500 mt-1">
+                    Attended <strong class="text-slate-800">${subject.attended}</strong> of <strong class="text-slate-800">${subject.total}</strong> classes
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between sm:justify-end gap-3">
+                  <span class="text-2xl font-extrabold text-slate-900 tabular-nums">${percentDisplay}</span>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-action="attend" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer">+ Attended</button>
+                    <button type="button" data-action="miss" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 hover:text-rose-700 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors cursor-pointer">+ Missed</button>
+                    <button type="button" data-action="delete" title="Remove subject" aria-label="Remove ${escapeHtml(subject.name)}" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative mt-4 h-2.5 w-full rounded-full bg-slate-100 overflow-visible">
+                <div class="progress-fill h-2.5 rounded-full ${barColor}" style="width: ${barWidth}%"></div>
+                <div class="absolute -top-1 h-4 w-0.5 bg-slate-800/70 rounded-full" style="left: ${state.target}%" title="Target: ${state.target}%"></div>
+              </div>
+
+              <div class="mt-3.5 rounded-xl border px-3 py-2 text-xs font-medium ${insightBg}">
+                ${info.insight}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      const overallPercentEl = document.getElementById('overallPercent');
+      const overallRatioEl = document.getElementById('overallRatio');
+      if (totalHeld === 0) {
+        overallPercentEl.textContent = '—';
+        overallRatioEl.textContent = '0 / 0 classes';
+      } else {
+        overallPercentEl.textContent = `${((totalAttended / totalHeld) * 100).toFixed(1)}%`;
+        overallRatioEl.textContent = `${totalAttended} / ${totalHeld} classes`;
+      }
+
+      document.getElementById('safeCount').textContent = safeCount;
+      document.getElementById('riskCount').textContent = riskSubjects.length;
+
+      const navRiskBadge = document.getElementById('navRiskBadge');
+      if (riskSubjects.length > 0) {
+        navRiskBadge.textContent = riskSubjects.length;
+        navRiskBadge.classList.remove('hidden');
+      } else {
+        navRiskBadge.classList.add('hidden');
+      }
+
+      const alertBanner = document.getElementById('alertBanner');
+      const alertText = document.getElementById('alertText');
+      if (riskSubjects.length > 0) {
+        const summary = riskSubjects.map(s => `${s.name} (needs ${s.needed} ${s.needed === 1 ? 'class' : 'classes'})`).join(', ');
+        alertText.textContent = `${riskSubjects.length} ${riskSubjects.length === 1 ? 'subject is' : 'subjects are'} below your ${state.target}% target: ${summary}.`;
+        alertBanner.classList.remove('hidden');
+      } else {
+        alertBanner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================
+    // MODULE 2: INTELLIGENT STUDY PLANNER
+    // =========================================================
+    function daysUntil(dateStr) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const parts = dateStr.split('-').map(Number);
+      if (parts.length !== 3) return 999;
+      const target = new Date(parts[0], parts[1] - 1, parts[2]);
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatDaysLabel(days) {
+      if (days < 0) return { text: `${Math.abs(days)}d overdue`, tone: 'bg-rose-100 text-rose-700 border-rose-200' };
+      if (days === 0) return { text: 'Exam Today', tone: 'bg-rose-100 text-rose-700 border-rose-200' };
+      if (days === 1) return { text: 'Tomorrow', tone: 'bg-rose-100 text-rose-700 border-rose-200' };
+      if (days <= 5) return { text: `In ${days} days`, tone: 'bg-amber-100 text-amber-800 border-amber-200' };
+      return { text: `In ${days} days`, tone: 'bg-indigo-50 text-indigo-700 border-indigo-200' };
+    }
+
+    function formatMinutes(mins) {
+      if (mins < 60) return `${mins} min`;
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m === 0 ? `${h} hr` : `${h}h ${m}m`;
+    }
+
+    function buildStudyRecommendations() {
+      const totalMinutes = Math.round(plannerState.availableHours * 60);
+      const candidates = [];
+
+      plannerState.exams.forEach(exam => {
+        const days = daysUntil(exam.date);
+        const pendingTopics = exam.topics.filter(t => !t.done);
+        if (pendingTopics.length === 0) return;
+        const clampedDays = Math.max(0.5, days);
+        const urgencyScore = (pendingTopics.length * 10) / clampedDays;
+
+        pendingTopics.forEach((topic, idx) => {
+          candidates.push({
+            examId: exam.id,
+            examName: exam.name,
+            topicId: topic.id,
+            topicTitle: topic.title,
+            days,
+            score: urgencyScore - idx * 0.15
+          });
+        });
+      });
+
+      candidates.sort((a, b) => b.score - a.score);
+      const plan = [];
+      let remaining = totalMinutes;
+      const maxBlocks = Math.max(1, Math.min(candidates.length, Math.floor(totalMinutes / 30)));
+
+      for (let i = 0; i < maxBlocks && remaining >= 15; i++) {
+        const item = candidates[i];
+        const slotsLeft = maxBlocks - i;
+        let block = Math.round((remaining / slotsLeft) / 15) * 15;
+        block = Math.max(30, Math.min(60, Math.min(remaining, block)));
+        plan.push({ ...item, minutes: block });
+        remaining -= block;
+      }
+
+      return plan;
+    }
+
+    function renderPlanner() {
+      document.getElementById('studyHoursRange').value = plannerState.availableHours;
+      document.getElementById('studyHoursLabel').textContent = `${plannerState.availableHours.toFixed(1)} hrs`;
+
+      const totalPending = plannerState.exams.reduce((sum, ex) => sum + ex.topics.filter(t => !t.done).length, 0);
+      document.getElementById('navPendingBadge').textContent = totalPending;
+      syncFocusTopicDropdown();
+
+      const recContainer = document.getElementById('recommendationsList');
+      const plan = buildStudyRecommendations();
+
+      if (plan.length === 0) {
+        recContainer.innerHTML = `
+          <div class="rounded-xl bg-white/10 border border-white/10 p-4 text-sm text-emerald-200">
+            All topics are completed! Add a new exam or topic below to generate your next study session.
+          </div>
+        `;
+      } else {
+        recContainer.innerHTML = plan.map((item, idx) => {
+          const urgencyLabel = item.days <= 4 ? 'High Priority' : item.days <= 9 ? 'Medium Priority' : 'Steady Pace';
+          const urgencyTone = item.days <= 4
+            ? 'bg-rose-500/25 text-rose-200 border-rose-400/30'
+            : item.days <= 9
+              ? 'bg-amber-500/25 text-amber-200 border-amber-400/30'
+              : 'bg-indigo-500/25 text-indigo-200 border-indigo-400/30';
+
+          return `
+            <div class="rounded-xl bg-white/10 hover:bg-white/[0.14] border border-white/10 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors">
+              <div class="flex items-start gap-3 min-w-0">
+                <div class="w-7 h-7 rounded-lg bg-indigo-500/30 text-indigo-100 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <p class="text-sm font-bold text-white">${escapeHtml(item.topicTitle)}</p>
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${urgencyTone}">${urgencyLabel}</span>
+                  </div>
+                  <p class="text-xs text-slate-300 mt-0.5">${escapeHtml(item.examName)} · Exam ${item.days <= 0 ? 'due now' : `in ${item.days} ${item.days === 1 ? 'day' : 'days'}`}</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-950/50 text-indigo-200 border border-white/10">${formatMinutes(item.minutes)}</span>
+                <button type="button" data-rec-done="true" data-exam-id="${escapeHtml(item.examId)}" data-topic-id="${escapeHtml(item.topicId)}" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors cursor-pointer">
+                  Mark Done
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const examsContainer = document.getElementById('examsContainer');
+      const emptyState = document.getElementById('plannerEmptyState');
+
+      if (plannerState.exams.length === 0) {
+        examsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const sortedExams = [...plannerState.exams].sort((a, b) => a.date.localeCompare(b.date));
+
+      examsContainer.innerHTML = sortedExams.map(exam => {
+        const days = daysUntil(exam.date);
+        const pill = formatDaysLabel(days);
+        const totalTopics = exam.topics.length;
+        const doneTopics = exam.topics.filter(t => t.done).length;
+        const pct = totalTopics === 0 ? 0 : Math.round((doneTopics / totalTopics) * 100);
+
+        const topicsHtml = exam.topics.map(topic => `
+          <li class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100 last:border-b-0">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" data-action="toggle-topic" data-topic-id="${escapeHtml(topic.id)}" ${topic.done ? 'checked' : ''} class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+              <span class="text-sm ${topic.done ? 'line-through text-slate-400' : 'text-slate-700 font-medium'} truncate">${escapeHtml(topic.title)}</span>
+            </label>
+            <button type="button" data-action="delete-topic" data-topic-id="${escapeHtml(topic.id)}" title="Remove topic" aria-label="Remove ${escapeHtml(topic.title)}" class="text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded cursor-pointer">×</button>
+          </li>
+        `).join('');
+
+        return `
+          <article class="m-card rounded-2xl border p-4 sm:p-5" data-exam-id="${escapeHtml(exam.id)}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-base font-bold text-slate-900">${escapeHtml(exam.name)}</h3>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${pill.tone}">${pill.text}</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Exam Date: <strong class="text-slate-700">${escapeHtml(exam.date)}</strong> · ${doneTopics} of ${totalTopics} topics completed</p>
+              </div>
+              <div class="flex items-center gap-3 self-start sm:self-center">
+                <span class="text-sm font-extrabold text-indigo-600 tabular-nums">${pct}%</span>
+                <button type="button" data-action="delete-exam" title="Delete exam" aria-label="Delete ${escapeHtml(exam.name)}" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3 h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+              <div class="progress-fill h-2 rounded-full ${pct === 100 ? 'bg-emerald-500' : 'bg-indigo-600'}" style="width: ${pct}%"></div>
+            </div>
+
+            <ul class="mt-3.5">${topicsHtml}</ul>
+
+            <form data-action="add-topic-form" class="mt-3 flex gap-2">
+              <input type="text" name="newTopic" placeholder="Add another topic..." maxlength="80" class="flex-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 text-xs font-semibold border border-slate-200 transition-colors cursor-pointer">+ Topic</button>
+            </form>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // MODULE 3: AI QUIZ GENERATOR + WEAK RADAR + VIVA SIMULATOR
+    // =========================================================
+    function parseStudyNotes(rawText) {
+      const lines = rawText.split(/\n+/).map(line => line.trim()).filter(Boolean);
+      const pairs = [];
+
+      lines.forEach(line => {
+        const match = line.match(/^([^:\-–—]{2,65})[:\-–—]\s+(.{8,})$/);
+        if (match && !/^Page\s+\d+/i.test(match[1].trim())) {
+          pairs.push({ term: match[1].trim(), definition: match[2].trim() });
+        }
+      });
+
+      if (pairs.length < 2) {
+        const sentences = rawText.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length >= 25);
+        sentences.slice(0, 8).forEach(sentence => {
+          const isMatch = sentence.match(/^([A-Z][A-Za-z0-9\s/()-]{1,40})\s+(?:is|are|refers to|means|represents)\s+(.+)$/i);
+          if (isMatch) {
+            pairs.push({ term: isMatch[1].trim(), definition: isMatch[2].trim() });
+          } else {
+            const words = sentence.split(/\s+/);
+            const keyWord = words.find(w => w.replace(/[^a-zA-Z]/g, '').length >= 6) || words[0];
+            const cleanTerm = keyWord.replace(/[^a-zA-Z0-9-]/g, '');
+            pairs.push({ term: cleanTerm, definition: `Fill in the blank: ${sentence.replace(keyWord, '_______')}` });
+          }
+        });
+      }
+      return pairs;
+    }
+
+    function generateQuizFromNotes(rawText) {
+      const pairs = parseStudyNotes(rawText);
+      const fallbackDistractors = [
+        'A static lookup mechanism used only during compilation',
+        'A hardware-only register for storing temporary clock pulses',
+        'An unstructured storage buffer without ordering rules',
+        'A recursive formatting rule for compressing binary files'
+      ];
+
+      const items = pairs.map((pair, idx) => {
+        const otherDefs = pairs.filter((_, i) => i !== idx).map(p => p.definition);
+        const distractors = shuffleArray(otherDefs).slice(0, 3);
+        let fallbackIdx = 0;
+        while (distractors.length < 3 && fallbackIdx < fallbackDistractors.length) {
+          distractors.push(fallbackDistractors[fallbackIdx++]);
+        }
+
+        return {
+          id: `q-${idx}-${Date.now()}`,
+          term: pair.term,
+          definition: pair.definition,
+          options: shuffleArray([pair.definition, ...distractors]),
+          selectedOption: null,
+          mastered: false
+        };
+      });
+
+      quizState.items = shuffleArray(items);
+      quizState.cardIndex = 0;
+      quizState.flipped = false;
+      vivaState.index = 0;
+      vivaState.revealed = false;
+      stopVivaTimer();
+      vivaState.secondsLeft = 30;
+    }
+
+    function logWeakSpot(term, definition) {
+      const existing = extrasState.weakSpots.find(w => w.term.toLowerCase() === term.toLowerCase());
+      if (existing) {
+        existing.misses += 1;
+        existing.definition = definition;
+      } else {
+        extrasState.weakSpots.unshift({
+          id: 'wk-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+          term,
+          definition,
+          misses: 1
+        });
+      }
+      saveState();
+    }
+
+    function stopVivaTimer() {
+      if (vivaState.intervalId !== null) {
+        clearInterval(vivaState.intervalId);
+        vivaState.intervalId = null;
+      }
+      vivaState.running = false;
+    }
+
+    function renderViva() {
+      const items = quizState.items;
+      document.getElementById('vivaTimerDisplay').textContent = formatMMSS(vivaState.secondsLeft);
+      document.getElementById('vivaProgressBar').style.width = `${Math.round((vivaState.secondsLeft / 30) * 100)}%`;
+      document.getElementById('vivaStartTimerBtn').textContent = vivaState.running ? 'Pause' : 'Start 30s';
+
+      if (items.length === 0) {
+        document.getElementById('vivaPromptText').textContent = 'Generate study notes above to start a Viva simulation.';
+        document.getElementById('vivaQuestionCount').textContent = '0 prompts';
+        document.getElementById('vivaRubricBox').classList.add('hidden');
+        return;
+      }
+
+      const item = items[vivaState.index % items.length];
+      document.getElementById('vivaQuestionCount').textContent = `Prompt ${(vivaState.index % items.length) + 1} of ${items.length}`;
+      document.getElementById('vivaScoreLabel').textContent = `${vivaState.confidentCount} confident`;
+      document.getElementById('vivaPromptText').textContent = `Examiner asks: "Explain ${item.term} clearly and give its core purpose."`;
+
+      const rubricBox = document.getElementById('vivaRubricBox');
+      if (vivaState.revealed) {
+        rubricBox.classList.remove('hidden');
+        document.getElementById('vivaAnswerText').textContent = item.definition;
+        const kws = tokenize(item.definition).slice(0, 6);
+        document.getElementById('vivaKeywordsRow').innerHTML = kws.map(k =>
+          `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ ${escapeHtml(k)}</span>`
+        ).join('');
+      } else {
+        rubricBox.classList.add('hidden');
+      }
+    }
+
+    function renderWeakRadar() {
+      const list = document.getElementById('weakSpotsList');
+      document.getElementById('weakBadgePill').textContent = extrasState.weakSpots.length;
+
+      if (extrasState.weakSpots.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-xl border border-dashed border-slate-300 p-6 text-center">
+            <p class="text-sm font-semibold text-slate-700">Your Weak-Topic Radar is clear!</p>
+            <p class="text-xs text-slate-500 mt-1">Any MCQ you miss or Viva prompt marked "Needs Practice" will automatically appear here for targeted revision.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const sorted = [...extrasState.weakSpots].sort((a, b) => b.misses - a.misses);
+      list.innerHTML = sorted.map(w => `
+        <article class="rounded-xl border border-rose-200 bg-rose-50/50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" data-weak-id="${escapeHtml(w.id)}">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h4 class="text-sm font-bold text-slate-900">${escapeHtml(w.term)}</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">
+                Missed ${w.misses}×
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(w.definition)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-weak-action="boost" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer">
+              + Boost to Planner
+            </button>
+            <button type="button" data-weak-action="resolve" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">
+              Mastered
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderQuiz() {
+      const notesInput = document.getElementById('studyNotesInput');
+      if (notesInput.value !== quizState.notes) notesInput.value = quizState.notes;
+
+      document.getElementById('navQuizBadge').textContent = quizState.items.length;
+      document.getElementById('weakBadgePill').textContent = extrasState.weakSpots.length;
+
+      const modeBtns = {
+        mcq: document.getElementById('modeMcqBtn'),
+        flashcards: document.getElementById('modeFlashcardBtn'),
+        weak: document.getElementById('modeWeakBtn'),
+        viva: document.getElementById('modeVivaBtn')
+      };
+      const sections = {
+        mcq: document.getElementById('mcqSection'),
+        flashcards: document.getElementById('flashcardsSection'),
+        weak: document.getElementById('weakRadarSection'),
+        viva: document.getElementById('vivaSection')
+      };
+
+      Object.keys(modeBtns).forEach(k => {
+        const isAct = quizState.mode === k;
+        modeBtns[k].className = (k === 'weak' ? 'inline-flex items-center gap-1.5 ' : '') +
+          (isAct
+            ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition-colors cursor-pointer'
+            : 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer');
+        sections[k].classList.toggle('hidden', !isAct);
+      });
+
+      const answeredCount = quizState.items.filter(q => q.selectedOption !== null).length;
+      const correctCount = quizState.items.filter(q => q.selectedOption === q.definition).length;
+      const statsLabel = document.getElementById('quizStatsLabel');
+
+      if (quizState.mode === 'weak') {
+        statsLabel.textContent = `${extrasState.weakSpots.length} weak topics tracked`;
+        renderWeakRadar();
+      } else if (quizState.mode === 'viva') {
+        statsLabel.textContent = `Viva ready: ${vivaState.confidentCount}`;
+        renderViva();
+      } else if (quizState.items.length === 0) {
+        statsLabel.textContent = 'No questions yet';
+        sections.mcq.innerHTML = `
+          <div class="m-card rounded-2xl border border-dashed p-8 text-center">
+            <p class="text-sm font-semibold text-slate-700">Paste your study notes above and click Generate</p>
+            <p class="text-xs text-slate-500 mt-1">Or click one of the sample topics to try an instant practice test.</p>
+          </div>
+        `;
+        return;
+      } else if (quizState.mode === 'mcq') {
+        statsLabel.textContent = `Score: ${correctCount} / ${quizState.items.length} (${answeredCount} answered)`;
+      } else {
+        const masteredCount = quizState.items.filter(q => q.mastered).length;
+        statsLabel.textContent = `Mastered: ${masteredCount} / ${quizState.items.length}`;
+      }
+
+      // Render MCQs
+      sections.mcq.innerHTML = quizState.items.map((item, qIdx) => {
+        const isAnswered = item.selectedOption !== null;
+        const isCorrect = item.selectedOption === item.definition;
+
+        const optionsHtml = item.options.map((opt, oIdx) => {
+          const letter = String.fromCharCode(65 + oIdx);
+          let optClasses = 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-700';
+
+          if (isAnswered) {
+            if (opt === item.definition) optClasses = 'border-emerald-400 bg-emerald-50 text-emerald-900 font-semibold';
+            else if (opt === item.selectedOption) optClasses = 'border-rose-400 bg-rose-50 text-rose-900';
+            else optClasses = 'border-slate-200 bg-slate-50 text-slate-400';
+          }
+
+          return `
+            <button type="button" data-quiz-answer="true" data-q-index="${qIdx}" data-opt-index="${oIdx}" ${isAnswered ? 'disabled' : ''}
+              class="w-full text-left rounded-xl border p-3 text-xs sm:text-sm flex items-start gap-2.5 transition-colors ${isAnswered ? 'cursor-default' : 'cursor-pointer'} ${optClasses}">
+              <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">${letter}</span>
+              <span class="leading-snug">${escapeHtml(opt)}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <article class="m-card rounded-2xl border p-4 sm:p-5">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm sm:text-base font-bold text-slate-900">
+                <span class="text-indigo-600 mr-1.5">Q${qIdx + 1}.</span>
+                Which statement best describes <span class="underline decoration-indigo-300 decoration-2 underline-offset-2">${escapeHtml(item.term)}</span>?
+              </p>
+              ${isAnswered ? `
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ${isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                  ${isCorrect ? 'Correct' : 'Added to Radar'}
+                </span>
+              ` : ''}
+            </div>
+            <div class="mt-3.5 grid grid-cols-1 gap-2">${optionsHtml}</div>
+          </article>
+        `;
+      }).join('');
+
+      if (quizState.items.length > 0) {
+        const card = quizState.items[quizState.cardIndex] || quizState.items[0];
+        const masteredCount = quizState.items.filter(q => q.mastered).length;
+        const masteryPct = Math.round((masteredCount / quizState.items.length) * 100);
+
+        document.getElementById('flashcardCounter').textContent = `Card ${quizState.cardIndex + 1} of ${quizState.items.length}`;
+        document.getElementById('flashcardMasteryLabel').textContent = `${masteredCount} of ${quizState.items.length} mastered`;
+        document.getElementById('flashcardMasteryBar').style.width = `${masteryPct}%`;
+
+        const sideTag = document.getElementById('flashcardSideTag');
+        const cardText = document.getElementById('flashcardText');
+        const cardSurface = document.getElementById('flashcardSurface');
+
+        if (quizState.flipped) {
+          sideTag.textContent = 'Answer / Explanation';
+          sideTag.className = 'text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+          cardText.textContent = card.definition;
+          cardSurface.className = 'flashcard-box w-full min-h-[210px] rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/70 via-white to-slate-50 p-6 sm:p-8 text-center flex flex-col items-center justify-center gap-3 cursor-pointer shadow-sm';
+        } else {
+          sideTag.textContent = 'Concept / Term';
+          sideTag.className = 'text-[11px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700';
+          cardText.textContent = card.term;
+          cardSurface.className = 'flashcard-box w-full min-h-[210px] rounded-2xl border-2 border-indigo-100 bg-gradient-to-br from-indigo-50/70 via-white to-slate-50 p-6 sm:p-8 text-center flex flex-col items-center justify-center gap-3 cursor-pointer shadow-sm';
+        }
+
+        const masterBtn = document.getElementById('toggleMasteredBtn');
+        masterBtn.textContent = card.mastered ? '✓ Mastered' : 'Mark Mastered';
+        masterBtn.className = card.mastered
+          ? 'px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold transition-colors cursor-pointer'
+          : 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer';
+      }
+    }
+
+    // =========================================================
+    // MODULE 4: SMART PDF READER
+    // =========================================================
+    const STOP_WORDS = new Set([
+      'the', 'and', 'for', 'that', 'this', 'with', 'from', 'are', 'was', 'were',
+      'have', 'has', 'had', 'not', 'but', 'what', 'when', 'where', 'which', 'who',
+      'how', 'does', 'into', 'than', 'then', 'their', 'there', 'they', 'them',
+      'about', 'each', 'other', 'while', 'can', 'will', 'more', 'most', 'only',
+      'also', 'such', 'used', 'using', 'called', 'between', 'page', 'your'
+    ]);
+
+    function tokenize(text) {
+      return (text.toLowerCase().match(/[a-z0-9]{3,}/g) || []).filter(w => !STOP_WORDS.has(w));
+    }
+
+    function summarizeDocument(pages) {
+      const fullText = pages.join(' ');
+      const words = tokenize(fullText);
+      const freq = {};
+      words.forEach(w => { freq[w] = (freq[w] || 0) + 1; });
+
+      const sentences = [];
+      pages.forEach((pageText, idx) => {
+        const pageNum = idx + 1;
+        const parts = pageText.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length >= 35);
+        parts.forEach(s => {
+          const toks = tokenize(s);
+          const score = toks.reduce((acc, t) => acc + (freq[t] || 0), 0) / Math.max(1, Math.sqrt(toks.length));
+          const bonus = /:|conditions|algorithm|minimizes|prevents|fundamental/i.test(s) ? 1.5 : 0;
+          sentences.push({ text: s, page: pageNum, score: score + bonus });
+        });
+      });
+
+      return {
+        wordCount: fullText.trim() ? fullText.trim().split(/\s+/).length : 0,
+        bullets: [...sentences].sort((a, b) => b.score - a.score).slice(0, 4),
+        keywords: Object.entries(freq).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([word]) => word)
+      };
+    }
+
+    function answerDocumentQuestion(question, pages) {
+      const qTokens = tokenize(question);
+      if (qTokens.length === 0) return null;
+
+      let bestMatch = null;
+      pages.forEach((pageText, idx) => {
+        const pageNum = idx + 1;
+        const sentences = pageText.replace(/\n+/g, ' ').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(s => s.length >= 20);
+        sentences.forEach(sentence => {
+          const sTokens = new Set(tokenize(sentence));
+          let hits = 0;
+          qTokens.forEach(qt => { if (sTokens.has(qt)) hits += 1; });
+          if (hits > 0) {
+            const score = hits / qTokens.length + hits * 0.1;
+            if (!bestMatch || score > bestMatch.score) {
+              bestMatch = { text: sentence, page: pageNum, hits, score };
+            }
+          }
+        });
+      });
+      return bestMatch;
+    }
+
+    function renderPdfReader() {
+      document.getElementById('pdfFileNameLabel').textContent = pdfState.fileName;
+      document.getElementById('pdfMetaLabel').textContent = `${pdfState.pages.length} ${pdfState.pages.length === 1 ? 'page' : 'pages'} extracted · Ready to summarize & query`;
+
+      const summary = summarizeDocument(pdfState.pages);
+      document.getElementById('pdfWordCountBadge').textContent = `${summary.wordCount} words`;
+
+      const summaryList = document.getElementById('pdfSummaryList');
+      summaryList.innerHTML = summary.bullets.length === 0
+        ? '<li class="text-slate-500">Upload a text-based PDF to generate a summary.</li>'
+        : summary.bullets.map(item => `
+            <li class="flex items-start gap-2">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0 mt-0.5">P${item.page}</span>
+              <span>${escapeHtml(item.text)}</span>
+            </li>
+          `).join('');
+
+      document.getElementById('pdfKeywordsList').innerHTML = summary.keywords.map(kw =>
+        `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 capitalize">${escapeHtml(kw)}</span>`
+      ).join('');
+
+      const allActive = pdfState.selectedPage === 0;
+      let tabsHtml = `<button type="button" data-pdf-page="0" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${allActive ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">All Pages</button>`;
+      pdfState.pages.forEach((_, idx) => {
+        const pNum = idx + 1;
+        tabsHtml += `<button type="button" data-pdf-page="${pNum}" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${pdfState.selectedPage === pNum ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Page ${pNum}</button>`;
+      });
+      document.getElementById('pdfPageTabs').innerHTML = tabsHtml;
+
+      document.getElementById('pdfExtractedText').textContent = pdfState.selectedPage === 0
+        ? pdfState.pages.join('\n\n────────────────────────\n\n')
+        : (pdfState.pages[pdfState.selectedPage - 1] || '');
+    }
+
+    async function handleFileUpload(file) {
+      const errEl = document.getElementById('pdfStatusError');
+      errEl.classList.add('hidden');
+      try {
+        if (file.name.toLowerCase().endsWith('.pdf')) {
+          if (!window.pdfjsLib) throw new Error('PDF parser library is still loading. Please try again in a moment.');
+          const buffer = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+          const extractedPages = [];
+          for (let p = 1; p <= pdf.numPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            const pageStr = content.items.map(item => item.str).join(' ').replace(/\s+/g, ' ').trim();
+            extractedPages.push(pageStr || `[Page ${p} contains no selectable text]`);
+          }
+          pdfState.fileName = file.name;
+          pdfState.pages = extractedPages;
+          pdfState.selectedPage = 0;
+        } else {
+          pdfState.fileName = file.name;
+          pdfState.pages = [(await file.text()).trim() || '[Empty file]'];
+          pdfState.selectedPage = 0;
+        }
+        renderPdfReader();
+        document.getElementById('pdfAnswerBox').textContent = 'Document loaded! Ask any question above to search its contents.';
+        showToast(`Extracted ${pdfState.pages.length} ${pdfState.pages.length === 1 ? 'page' : 'pages'} from ${file.name}`);
+      } catch (err) {
+        errEl.textContent = err.message || 'Could not read that file. Please try a text-based PDF or .txt file.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function runPdfQuestion(question) {
+      const answerBox = document.getElementById('pdfAnswerBox');
+      const trimmed = question.trim();
+      if (!trimmed) return;
+
+      const match = answerDocumentQuestion(trimmed, pdfState.pages);
+      if (!match) {
+        answerBox.innerHTML = `<p class="font-semibold text-slate-700">No direct match found</p><p class="text-xs text-slate-500 mt-1">Try asking with keywords from the detected concepts list.</p>`;
+        return;
+      }
+
+      answerBox.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Grounded Document Answer</span>
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">Found on Page ${match.page}</span>
+        </div>
+        <p class="text-slate-800">${escapeHtml(match.text)}</p>
+      `;
+    }
+
+    // =========================================================
+    // MODULE 6: CGPA PREDICTOR & FORMULA VAULT
+    // =========================================================
+    function renderCgpaPrediction() {
+      const prev = parseFloat(document.getElementById('prevCgpaInput').value) || 0;
+      const done = parseFloat(document.getElementById('completedCreditsInput').value) || 0;
+      const left = parseFloat(document.getElementById('remainingCreditsInput').value) || 0;
+      const target = parseFloat(document.getElementById('targetCgpaInput').value) || 0;
+      const box = document.getElementById('cgpaPredictionBox');
+
+      if (left <= 0) {
+        box.innerHTML = '<p class="text-xs font-semibold text-slate-700">Enter remaining credits greater than 0 to predict.</p>';
+        return;
+      }
+
+      const required = (target * (done + left) - prev * done) / left;
+      const maxPossible = (prev * done + 10 * left) / (done + left);
+
+      if (required > 10) {
+        box.className = 'rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1';
+        box.innerHTML = `
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-700">Beyond 10.0 Scale</p>
+          <p class="text-sm text-rose-900">Even with a perfect 10.0 GPA in your remaining ${left} credits, your highest possible CGPA is <strong>${maxPossible.toFixed(2)}</strong>.</p>
+        `;
+      } else if (required <= 0) {
+        box.className = 'rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1';
+        box.innerHTML = `
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Target Secured</p>
+          <p class="text-sm text-emerald-900">Your current CGPA already clears <strong>${target.toFixed(2)}</strong>!</p>
+        `;
+      } else {
+        const tone = required <= 8.5 ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : required <= 9.3 ? 'bg-indigo-50 border-indigo-200 text-indigo-900' : 'bg-amber-50 border-amber-200 text-amber-900';
+        const label = required <= 8.5 ? 'Very Achievable' : required <= 9.3 ? 'Focused Push' : 'All-Out Sprint';
+        box.className = `rounded-2xl border p-4 space-y-1 ${tone}`;
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider">${label}</span>
+            <span class="text-lg font-extrabold tabular-nums">${required.toFixed(2)} GPA</span>
+          </div>
+          <p class="text-xs leading-relaxed">Average <strong>${required.toFixed(2)} GPA</strong> across your next ${left} credits to finish at <strong>${target.toFixed(2)} CGPA</strong>.</p>
+        `;
+      }
+    }
+
+    function renderToolkit() {
+      const isCgpa = extrasState.toolkitMode === 'cgpa';
+      document.getElementById('modeCgpaBtn').className = isCgpa
+        ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition-colors cursor-pointer'
+        : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer';
+      document.getElementById('modeVaultBtn').className = !isCgpa
+        ? 'px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm transition-colors cursor-pointer'
+        : 'px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors cursor-pointer';
+
+      document.getElementById('cgpaSection').classList.toggle('hidden', !isCgpa);
+      document.getElementById('vaultSection').classList.toggle('hidden', isCgpa);
+
+      // Render CGPA Courses
+      document.getElementById('semesterGpaValue').textContent = computeSemesterGpa().toFixed(2);
+      const list = document.getElementById('cgpaCoursesList');
+      list.innerHTML = extrasState.cgpaCourses.map(c => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200" data-course-id="${escapeHtml(c.id)}">
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(c.name)}</p>
+            <p class="text-[11px] text-slate-500">${c.credits} credits</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select data-course-grade="true" class="rounded-lg border border-slate-300 px-2 py-1 text-xs font-semibold">
+              <option value="10" ${c.grade === 10 ? 'selected' : ''}>O (10)</option>
+              <option value="9" ${c.grade === 9 ? 'selected' : ''}>A+ (9)</option>
+              <option value="8" ${c.grade === 8 ? 'selected' : ''}>A (8)</option>
+              <option value="7" ${c.grade === 7 ? 'selected' : ''}>B+ (7)</option>
+              <option value="6" ${c.grade === 6 ? 'selected' : ''}>B (6)</option>
+              <option value="5" ${c.grade === 5 ? 'selected' : ''}>C (5)</option>
+              <option value="0" ${c.grade === 0 ? 'selected' : ''}>F (0)</option>
+            </select>
+            <button type="button" data-delete-course="true" class="text-slate-400 hover:text-rose-600 px-1.5 text-sm cursor-pointer" title="Remove course">×</button>
+          </div>
+        </div>
+      `).join('');
+
+      renderCgpaPrediction();
+
+      // Render Vault Filter Chips + Cards
+      const tags = ['All', ...new Set(extrasState.vaultItems.map(v => v.subject))];
+      if (!tags.includes(extrasState.vaultFilter)) extrasState.vaultFilter = 'All';
+
+      document.getElementById('vaultFilterRow').innerHTML = tags.map(t => `
+        <button type="button" data-vault-filter="${escapeHtml(t)}" class="px-3 py-1 rounded-full text-xs font-semibold cursor-pointer ${extrasState.vaultFilter === t ? 'bg-indigo-600 text-white' : 'bg-slate-200/80 text-slate-700 hover:bg-indigo-50'}">
+          ${escapeHtml(t)}
+        </button>
+      `).join('');
+
+      const filtered = extrasState.vaultFilter === 'All'
+        ? extrasState.vaultItems
+        : extrasState.vaultItems.filter(v => v.subject === extrasState.vaultFilter);
+
+      document.getElementById('vaultCardsGrid').innerHTML = filtered.map(item => `
+        <article class="m-card rounded-2xl border p-4 space-y-2.5" data-vault-id="${escapeHtml(item.id)}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+              ${escapeHtml(item.subject)}
+            </span>
+            <div class="flex items-center gap-2 no-print">
+              <button type="button" data-vault-action="copy" class="text-[11px] font-medium text-slate-400 hover:text-indigo-600 cursor-pointer">Copy</button>
+              <button type="button" data-vault-action="delete" class="text-xs text-slate-400 hover:text-rose-600 cursor-pointer">×</button>
+            </div>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900">${escapeHtml(item.title)}</h4>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2.5 text-xs sm:text-sm font-mono text-slate-800 leading-relaxed">
+            ${escapeHtml(item.formula)}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderAll() {
+      applyTheme();
+      renderPomodoro();
+      renderHub();
+      renderCompanion();
+      renderAttendance();
+      renderPlanner();
+      renderQuiz();
+      renderPdfReader();
+      renderToolkit();
+      setActiveTab(activeTab);
+    }
+
+    // =========================================================
+    // EVENT LISTENERS
+    // =========================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setActiveTab(btn.getAttribute('data-tab')));
+    });
+
+    // Hub Quick Launchers + Backup/Restore
+    document.querySelectorAll('[data-jump-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetTab = btn.getAttribute('data-jump-tab');
+        const sub = btn.getAttribute('data-jump-sub');
+        if (targetTab === 'quiz' && sub) {
+          quizState.mode = sub;
+          renderQuiz();
+        } else if (targetTab === 'toolkit' && sub) {
+          extrasState.toolkitMode = sub;
+          renderToolkit();
+        }
+        setActiveTab(targetTab);
+      });
+    });
+
+    document.getElementById('exportDataBtn').addEventListener('click', exportBackupJson);
+    document.getElementById('importDataInput').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) importBackupJson(f);
+      e.target.value = '';
+    });
+
+    // Theme & Pomodoro
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById('togglePomodoroBtn').addEventListener('click', () => {
+      pomoState.drawerOpen = !pomoState.drawerOpen;
+      renderPomodoro();
+    });
+
+    document.querySelectorAll('.pomo-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopPomodoroInterval();
+        pomoState.presetMinutes = Number(btn.getAttribute('data-pomo-preset'));
+        pomoState.remainingSeconds = pomoState.presetMinutes * 60;
+        renderPomodoro();
+      });
+    });
+
+    document.getElementById('pomoStartPauseBtn').addEventListener('click', togglePomodoroRunning);
+    document.getElementById('pomoResetBtn').addEventListener('click', () => {
+      stopPomodoroInterval();
+      pomoState.remainingSeconds = pomoState.presetMinutes * 60;
+      renderPomodoro();
+    });
+
+    // Companion Events
+    document.querySelectorAll('.ai-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        companionState.mode = btn.getAttribute('data-ai-mode');
+        renderCompanion();
+      });
+    });
+    document.getElementById('toggleApiSettingsBtn').addEventListener('click', () => {
+      document.getElementById('apiSettingsPanel').classList.toggle('hidden');
+    });
+    document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+      const key = document.getElementById('geminiApiKeyInput').value.trim();
+      companionState.apiKey = key;
+      document.getElementById('apiSettingsPanel').classList.add('hidden');
+      renderCompanion();
+      showToast(key ? 'Live Gemini AI key enabled for this session' : 'Switched to built-in tutor');
+    });
+    document.getElementById('clearApiKeyBtn').addEventListener('click', () => {
+      companionState.apiKey = '';
+      document.getElementById('geminiApiKeyInput').value = '';
+      document.getElementById('apiSettingsPanel').classList.add('hidden');
+      renderCompanion();
+      showToast('Using built-in MERIDIAN tutor');
+    });
+    document.getElementById('companionChatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('companionInput');
+      const text = input.value;
+      input.value = '';
+      handleCompanionAsk(text);
+    });
+    document.querySelectorAll('.quick-prompt-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleCompanionAsk(btn.getAttribute('data-prompt')));
+    });
+    document.getElementById('clearChatBtn').addEventListener('click', () => {
+      companionState.messages = [companionState.messages[0]];
+      renderCompanion();
+      showToast('Conversation cleared');
+    });
+    document.getElementById('chatMessages').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-copy-msg]');
+      if (!btn) return;
+      const msg = companionState.messages.find(m => m.id === btn.getAttribute('data-copy-msg'));
+      if (msg) copyTextSafe(msg.text);
+    });
+
+    // Attendance Events
+    document.getElementById('targetRange').addEventListener('input', (e) => {
+      state.target = Number(e.target.value);
+      saveState();
+      renderAttendance();
+    });
+    document.getElementById('addSubjectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('subjectName');
+      const attendedInput = document.getElementById('subjectAttended');
+      const totalInput = document.getElementById('subjectTotal');
+      const formError = document.getElementById('formError');
+
+      const name = nameInput.value.trim();
+      const attended = parseInt(attendedInput.value, 10) || 0;
+      const total = parseInt(totalInput.value, 10) || 0;
+
+      if (!name) { formError.textContent = 'Please enter a subject name.'; formError.classList.remove('hidden'); return; }
+      if (attended < 0 || total < 0) { formError.textContent = 'Class counts cannot be negative.'; formError.classList.remove('hidden'); return; }
+      if (attended > total) { formError.textContent = 'Attended classes cannot be greater than total classes held.'; formError.classList.remove('hidden'); return; }
+
+      formError.classList.add('hidden');
+      state.subjects.unshift({ id: 'sub-' + Date.now(), name, attended, total });
+      saveState();
+      renderAttendance();
+      nameInput.value = ''; attendedInput.value = '0'; totalInput.value = '0';
+      showToast(`Added "${name}"`);
+    });
+    document.getElementById('subjectsContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const card = btn.closest('article[data-id]');
+      if (!card) return;
+      const id = card.getAttribute('data-id');
+      const action = btn.getAttribute('data-action');
+      const subject = state.subjects.find(s => s.id === id);
+      if (!subject) return;
+
+      if (action === 'attend') { subject.attended += 1; subject.total += 1; showToast(`Marked attended for ${subject.name}`); }
+      else if (action === 'miss') { subject.total += 1; showToast(`Marked missed for ${subject.name}`); }
+      else if (action === 'delete') { state.subjects = state.subjects.filter(s => s.id !== id); showToast(`Removed ${subject.name}`); }
+      saveState();
+      renderAttendance();
+    });
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      state.target = 75;
+      state.subjects = DEFAULT_SUBJECTS.map(s => ({ ...s }));
+      saveState();
+      renderAttendance();
+      showToast('Sample subjects restored');
+    });
+
+    // Planner Events
+    document.getElementById('studyHoursRange').addEventListener('input', (e) => {
+      plannerState.availableHours = Number(e.target.value);
+      saveState();
+      renderPlanner();
+    });
+    document.getElementById('recommendationsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-rec-done]');
+      if (!btn) return;
+      const exam = plannerState.exams.find(ex => ex.id === btn.getAttribute('data-exam-id'));
+      if (!exam) return;
+      const topic = exam.topics.find(t => t.id === btn.getAttribute('data-topic-id'));
+      if (!topic) return;
+      topic.done = true;
+      saveState();
+      renderPlanner();
+      showToast(`Completed "${topic.title}"`);
+    });
+    document.getElementById('addExamForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById('examName');
+      const dateInput = document.getElementById('examDate');
+      const topicsInput = document.getElementById('examTopics');
+      const errorEl = document.getElementById('examFormError');
+
+      const name = nameInput.value.trim();
+      const date = dateInput.value;
+      const rawTopics = topicsInput.value.split(',').map(t => t.trim()).filter(Boolean);
+
+      if (!name) { errorEl.textContent = 'Please enter an exam or subject name.'; errorEl.classList.remove('hidden'); return; }
+      if (!date) { errorEl.textContent = 'Please choose an exam date.'; errorEl.classList.remove('hidden'); return; }
+      if (rawTopics.length === 0) { errorEl.textContent = 'Please enter at least one topic (comma-separated).'; errorEl.classList.remove('hidden'); return; }
+
+      errorEl.classList.add('hidden');
+      const now = Date.now();
+      plannerState.exams.push({ id: 'ex-' + now, name, date, topics: rawTopics.map((title, i) => ({ id: `t-${now}-${i}`, title, done: false })) });
+      saveState();
+      renderPlanner();
+      nameInput.value = ''; topicsInput.value = '';
+      showToast(`Added "${name}" to your planner`);
+    });
+    document.getElementById('examsContainer').addEventListener('change', (e) => {
+      const checkbox = e.target.closest('input[data-action="toggle-topic"]');
+      if (!checkbox) return;
+      const card = checkbox.closest('article[data-exam-id]');
+      if (!card) return;
+      const exam = plannerState.exams.find(ex => ex.id === card.getAttribute('data-exam-id'));
+      if (!exam) return;
+      const topic = exam.topics.find(t => t.id === checkbox.getAttribute('data-topic-id'));
+      if (!topic) return;
+      topic.done = checkbox.checked;
+      saveState();
+      renderPlanner();
+    });
+    document.getElementById('examsContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const card = btn.closest('article[data-exam-id]');
+      if (!card) return;
+      const examId = card.getAttribute('data-exam-id');
+      const action = btn.getAttribute('data-action');
+      if (action === 'delete-exam') {
+        const exam = plannerState.exams.find(ex => ex.id === examId);
+        plannerState.exams = plannerState.exams.filter(ex => ex.id !== examId);
+        saveState(); renderPlanner();
+        if (exam) showToast(`Removed ${exam.name}`);
+      } else if (action === 'delete-topic') {
+        const exam = plannerState.exams.find(ex => ex.id === examId);
+        if (!exam) return;
+        exam.topics = exam.topics.filter(t => t.id !== btn.getAttribute('data-topic-id'));
+        saveState(); renderPlanner();
+      }
+    });
+    document.getElementById('examsContainer').addEventListener('submit', (e) => {
+      const form = e.target.closest('form[data-action="add-topic-form"]');
+      if (!form) return;
+      e.preventDefault();
+      const card = form.closest('article[data-exam-id]');
+      if (!card) return;
+      const input = form.querySelector('input[name="newTopic"]');
+      const title = input.value.trim();
+      if (!title) return;
+      const exam = plannerState.exams.find(ex => ex.id === card.getAttribute('data-exam-id'));
+      if (!exam) return;
+      exam.topics.push({ id: 't-' + Date.now(), title, done: false });
+      saveState(); renderPlanner();
+      showToast(`Added topic "${title}"`);
+    });
+    document.getElementById('resetPlannerBtn').addEventListener('click', () => {
+      plannerState = { availableHours: 2, exams: getDefaultExams() };
+      saveState(); renderPlanner();
+      showToast('Sample exams restored');
+    });
+
+    // Quiz, Weak Radar & Viva Events
+    document.querySelectorAll('.sample-note-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-sample');
+        quizState.notes = SAMPLE_NOTES[key] || SAMPLE_NOTES.dsa;
+        document.getElementById('studyNotesInput').value = quizState.notes;
+        document.getElementById('quizInputError').classList.add('hidden');
+        generateQuizFromNotes(quizState.notes);
+        saveState(); renderQuiz();
+        showToast(`Loaded ${btn.textContent.trim()} study set`);
+      });
+    });
+    document.getElementById('clearNotesBtn').addEventListener('click', () => {
+      quizState.notes = ''; quizState.items = [];
+      document.getElementById('studyNotesInput').value = '';
+      document.getElementById('quizInputError').classList.add('hidden');
+      saveState(); renderQuiz();
+    });
+    document.getElementById('generateQuizBtn').addEventListener('click', () => {
+      const raw = document.getElementById('studyNotesInput').value.trim();
+      const errorEl = document.getElementById('quizInputError');
+      if (raw.length < 20) {
+        errorEl.textContent = 'Please paste at least a couple of lines or sentences of study notes.';
+        errorEl.classList.remove('hidden'); return;
+      }
+      quizState.notes = raw;
+      generateQuizFromNotes(raw);
+      if (quizState.items.length === 0) {
+        errorEl.textContent = 'Could not extract concepts. Try using "Term: Explanation" on each line.';
+        errorEl.classList.remove('hidden'); renderQuiz(); return;
+      }
+      errorEl.classList.add('hidden');
+      saveState(); renderQuiz();
+      showToast(`Generated ${quizState.items.length} MCQs, flashcards & viva prompts`);
+    });
+
+    ['modeMcqBtn', 'modeFlashcardBtn', 'modeWeakBtn', 'modeVivaBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        quizState.mode = btn.getAttribute('data-quiz-mode');
+        if (quizState.mode !== 'viva') stopVivaTimer();
+        renderQuiz();
+      });
+    });
+
+    document.getElementById('retakeQuizBtn').addEventListener('click', () => {
+      if (!quizState.notes.trim()) return;
+      generateQuizFromNotes(quizState.notes);
+      renderQuiz();
+      showToast('Questions shuffled for a fresh attempt');
+    });
+
+    document.getElementById('mcqSection').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-quiz-answer]');
+      if (!btn) return;
+      const qIdx = Number(btn.getAttribute('data-q-index'));
+      const optIdx = Number(btn.getAttribute('data-opt-index'));
+      const item = quizState.items[qIdx];
+      if (!item || item.selectedOption !== null) return;
+
+      item.selectedOption = item.options[optIdx];
+      if (item.selectedOption !== item.definition) {
+        logWeakSpot(item.term, item.definition);
+        showToast(`Logged "${item.term}" to Weak-Topic Radar`);
+      }
+      renderQuiz();
+    });
+
+    function flipCurrentCard() {
+      if (quizState.items.length === 0) return;
+      quizState.flipped = !quizState.flipped;
+      renderQuiz();
+    }
+    document.getElementById('flashcardSurface').addEventListener('click', flipCurrentCard);
+    document.getElementById('flipCardBtn').addEventListener('click', flipCurrentCard);
+    document.getElementById('prevCardBtn').addEventListener('click', () => {
+      if (quizState.items.length === 0) return;
+      quizState.cardIndex = (quizState.cardIndex - 1 + quizState.items.length) % quizState.items.length;
+      quizState.flipped = false; renderQuiz();
+    });
+    document.getElementById('nextCardBtn').addEventListener('click', () => {
+      if (quizState.items.length === 0) return;
+      quizState.cardIndex = (quizState.cardIndex + 1) % quizState.items.length;
+      quizState.flipped = false; renderQuiz();
+    });
+    document.getElementById('toggleMasteredBtn').addEventListener('click', () => {
+      const card = quizState.items[quizState.cardIndex];
+      if (!card) return;
+      card.mastered = !card.mastered;
+      renderQuiz();
+    });
+
+    // Weak Radar Actions
+    document.getElementById('clearWeakSpotsBtn').addEventListener('click', () => {
+      extrasState.weakSpots = [];
+      saveState(); renderQuiz();
+      showToast('Weak-Topic Radar cleared');
+    });
+    document.getElementById('weakSpotsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-weak-action]');
+      if (!btn) return;
+      const card = btn.closest('article[data-weak-id]');
+      if (!card) return;
+      const id = card.getAttribute('data-weak-id');
+      const item = extrasState.weakSpots.find(w => w.id === id);
+      if (!item) return;
+
+      const action = btn.getAttribute('data-weak-action');
+      if (action === 'resolve') {
+        extrasState.weakSpots = extrasState.weakSpots.filter(w => w.id !== id);
+        saveState(); renderQuiz();
+        showToast(`Marked "${item.term}" mastered!`);
+      } else if (action === 'boost') {
+        if (plannerState.exams.length === 0) {
+          plannerState.exams.push({ id: 'ex-weak-' + Date.now(), name: 'Priority Revision', date: offsetDateISO(3), topics: [] });
+        }
+        const soonest = [...plannerState.exams].sort((a, b) => a.date.localeCompare(b.date))[0];
+        soonest.topics.unshift({ id: 't-wk-' + Date.now(), title: `Review: ${item.term}`, done: false });
+        saveState();
+        renderPlanner();
+        showToast(`Boosted "${item.term}" to ${soonest.name} in Study Planner`);
+      }
+    });
+
+    // Viva Simulator Actions
+    document.getElementById('vivaStartTimerBtn').addEventListener('click', () => {
+      if (vivaState.running) {
+        stopVivaTimer(); renderViva(); return;
+      }
+      stopVivaTimer();
+      vivaState.running = true;
+      vivaState.intervalId = setInterval(() => {
+        if (vivaState.secondsLeft > 0) {
+          vivaState.secondsLeft -= 1;
+          renderViva();
+        } else {
+          stopVivaTimer();
+          playCompletionChime();
+          vivaState.revealed = true;
+          renderViva();
+          showToast('Time is up! Check the examiner rubric.');
+        }
+      }, 1000);
+      renderViva();
+    });
+    document.getElementById('vivaResetTimerBtn').addEventListener('click', () => {
+      stopVivaTimer();
+      vivaState.secondsLeft = 30;
+      renderViva();
+    });
+    document.getElementById('vivaRevealBtn').addEventListener('click', () => {
+      vivaState.revealed = !vivaState.revealed;
+      renderViva();
+    });
+    document.getElementById('vivaConfidentBtn').addEventListener('click', () => {
+      if (quizState.items.length === 0) return;
+      stopVivaTimer();
+      vivaState.confidentCount += 1;
+      vivaState.index = (vivaState.index + 1) % quizState.items.length;
+      vivaState.revealed = false;
+      vivaState.secondsLeft = 30;
+      renderQuiz();
+    });
+    document.getElementById('vivaWeakBtn').addEventListener('click', () => {
+      if (quizState.items.length === 0) return;
+      stopVivaTimer();
+      const item = quizState.items[vivaState.index % quizState.items.length];
+      logWeakSpot(item.term, item.definition);
+      vivaState.index = (vivaState.index + 1) % quizState.items.length;
+      vivaState.revealed = false;
+      vivaState.secondsLeft = 30;
+      renderQuiz();
+      showToast(`Sent "${item.term}" to Weak-Topic Radar`);
+    });
+
+    // PDF Reader Events
+    document.getElementById('pdfFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handleFileUpload(file);
+    });
+    document.getElementById('loadSamplePdfBtn').addEventListener('click', () => {
+      pdfState = { fileName: SAMPLE_PDF_DOC.fileName, pages: [...SAMPLE_PDF_DOC.pages], selectedPage: 0 };
+      document.getElementById('pdfStatusError').classList.add('hidden');
+      renderPdfReader(); showToast('Sample chapter loaded');
+    });
+    document.getElementById('pdfPageTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-pdf-page]');
+      if (!btn) return;
+      pdfState.selectedPage = Number(btn.getAttribute('data-pdf-page'));
+      renderPdfReader();
+    });
+    document.getElementById('pdfAskForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      runPdfQuestion(document.getElementById('pdfQuestionInput').value);
+    });
+    document.getElementById('pdfQuickQuestions').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-quick-q]');
+      if (!btn) return;
+      const q = btn.getAttribute('data-quick-q');
+      document.getElementById('pdfQuestionInput').value = q;
+      runPdfQuestion(q);
+    });
+    document.getElementById('sendPdfToQuizBtn').addEventListener('click', () => {
+      const fullText = pdfState.pages.join('\n');
+      quizState.notes = fullText;
+      generateQuizFromNotes(fullText);
+      saveState(); renderQuiz(); setActiveTab('quiz');
+      showToast(`Generated ${quizState.items.length} quiz questions from your PDF!`);
+    });
+
+    // CGPA & Formula Vault Events
+    document.getElementById('modeCgpaBtn').addEventListener('click', () => {
+      extrasState.toolkitMode = 'cgpa'; renderToolkit();
+    });
+    document.getElementById('modeVaultBtn').addEventListener('click', () => {
+      extrasState.toolkitMode = 'vault'; renderToolkit();
+    });
+
+    ['prevCgpaInput', 'completedCreditsInput', 'remainingCreditsInput', 'targetCgpaInput'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderCgpaPrediction);
+    });
+
+    document.getElementById('addCourseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('courseNameInput').value.trim();
+      const credits = parseInt(document.getElementById('courseCreditsInput').value, 10) || 3;
+      const grade = parseInt(document.getElementById('courseGradeInput').value, 10);
+      if (!name) return;
+      extrasState.cgpaCourses.push({ id: 'c-' + Date.now(), name, credits: Math.max(1, credits), grade: isNaN(grade) ? 9 : grade });
+      document.getElementById('courseNameInput').value = '';
+      saveState(); renderToolkit();
+      showToast(`Added "${name}" to GPA calculator`);
+    });
+
+    document.getElementById('cgpaCoursesList').addEventListener('change', (e) => {
+      const sel = e.target.closest('select[data-course-grade]');
+      if (!sel) return;
+      const row = sel.closest('[data-course-id]');
+      const course = extrasState.cgpaCourses.find(c => c.id === row.getAttribute('data-course-id'));
+      if (!course) return;
+      course.grade = parseInt(sel.value, 10);
+      saveState(); renderToolkit();
+    });
+
+    document.getElementById('cgpaCoursesList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-delete-course]');
+      if (!btn) return;
+      const row = btn.closest('[data-course-id]');
+      extrasState.cgpaCourses = extrasState.cgpaCourses.filter(c => c.id !== row.getAttribute('data-course-id'));
+      saveState(); renderToolkit();
+    });
+
+    document.getElementById('addVaultForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subject = document.getElementById('vaultSubjectInput').value.trim() || 'General';
+      const title = document.getElementById('vaultTitleInput').value.trim();
+      const formula = document.getElementById('vaultFormulaInput').value.trim();
+      if (!title || !formula) { showToast('Enter both a title and formula/rule'); return; }
+      extrasState.vaultItems.unshift({ id: 'v-' + Date.now(), subject, title, formula });
+      document.getElementById('vaultTitleInput').value = '';
+      document.getElementById('vaultFormulaInput').value = '';
+      saveState(); renderToolkit();
+      showToast(`Pinned "${title}" to Formula Vault`);
+    });
+
+    document.getElementById('vaultFilterRow').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-vault-filter]');
+      if (!btn) return;
+      extrasState.vaultFilter = btn.getAttribute('data-vault-filter');
+      renderToolkit();
+    });
+
+    document.getElementById('vaultCardsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-vault-action]');
+      if (!btn) return;
+      const card = btn.closest('article[data-vault-id]');
+      const id = card.getAttribute('data-vault-id');
+      const item = extrasState.vaultItems.find(v => v.id === id);
+      if (!item) return;
+
+      if (btn.getAttribute('data-vault-action') === 'copy') {
+        copyTextSafe(`${item.title}: ${item.formula}`);
+      } else {
+        extrasState.vaultItems = extrasState.vaultItems.filter(v => v.id !== id);
+        saveState(); renderToolkit();
+        showToast(`Removed "${item.title}"`);
+      }
+    });
+
+    document.getElementById('printVaultBtn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Initialize default exam date input to 7 days from today
+    document.getElementById('examDate').value = offsetDateISO(7);
+
+    // Initialize App
+    loadState();
+    generateQuizFromNotes(quizState.notes);
+    renderAll();
+  </script>
+</body>
+</html>
